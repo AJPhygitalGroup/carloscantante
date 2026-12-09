@@ -893,6 +893,43 @@ footer p{color:var(--muted);font-size:.85rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal,.hero *{opacity:1!important;transform:none!important}
 }
+
+/* =========================================================
+   UN SOLO COLOR: negro en modo oscuro, blanco en modo claro
+   ========================================================= */
+:root .section,:root footer{
+  --navy:#000;--navy-2:#000;--wine:#0e0e0e;--bg-rgb:0,0,0;--fg-rgb:255,255,255;
+  --white:#ffffff;--text:#ececec;--muted:#a8a8a8;--silver:#c9ced6;--silver-2:#eef1f5;
+  --gold:#d4af37;--gold-2:#f5d77a;--line:#d4af37;--grad-gold:linear-gradient(135deg,#a8801c 0%,#f5d77a 35%,#d4af37 55%,#fff3c4 75%,#a8801c 100%);
+  --grad-silver:linear-gradient(135deg,#8d939c 0%,#f4f6f9 40%,#c9ced6 60%,#ffffff 80%,#8d939c 100%);
+  color:var(--text);background:#000!important}
+:root[data-theme="light"] .section,:root[data-theme="light"] footer{
+  --navy:#fff;--navy-2:#fff;--wine:#f3f3f3;--bg-rgb:255,255,255;--fg-rgb:0,0,0;
+  --white:#0a0a0a;--text:#1d1d1d;--muted:#5a5a5a;--silver:#555b63;--silver-2:#2a2a2a;
+  --gold:#a8801c;--gold-2:#8a6a12;--line:#b8912a;--grad-gold:linear-gradient(135deg,#6e540d 0%,#b08a1e 35%,#8a6a12 55%,#c9a13a 75%,#6e540d 100%);
+  --grad-silver:linear-gradient(135deg,#2e3238 0%,#5a606a 50%,#2e3238 100%);
+  background:#fff!important}
+footer{border-top-color:var(--line)}
+
+/* tarjetas Cantante, Compositor y Gran Gala */
+:root .pkg.pkg-plata,:root .pkg.pkg-oro,:root .pkg.pkg-gala{
+  background:#000!important;border:1px solid rgba(212,175,55,.55)!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.55)!important;padding:2.2rem 1.8rem}
+:root[data-theme="light"] .pkg.pkg-plata,:root[data-theme="light"] .pkg.pkg-oro,:root[data-theme="light"] .pkg.pkg-gala{
+  background:#fff!important;border-color:rgba(168,128,28,.55)!important;box-shadow:0 18px 40px rgba(0,0,0,.12)!important}
+:root .pkg.pkg-oro.featured{border-width:1.5px!important;border-color:var(--gold)!important}
+.pkg-gala .telon,.pkg-gala::after{display:none!important}
+.pkg-plata::before,.pkg-oro::before{background:linear-gradient(105deg,transparent 35%,rgba(212,175,55,.16) 48%,transparent 62%);background-size:250% 100%}
+.pkg-plata h3,.pkg-oro h3{color:var(--white)!important;text-shadow:none!important}
+.pkg-plata .tier,.pkg-oro .tier,.pkg-gala .tier{color:var(--gold)!important}
+.pkg-plata p,.pkg-plata ul,.pkg-oro p,.pkg-oro ul,.pkg-gala p,.pkg-gala ul{color:var(--silver-2)!important}
+.pkg-plata li::before,.pkg-oro li::before,.pkg-gala li::before{color:var(--gold)!important}
+.pkg-plata .btn-ghost,.pkg-gala .btn-ghost{border-color:var(--gold)!important;color:var(--white)!important;background:transparent!important}
+.pkg-plata .btn-ghost:hover,.pkg-gala .btn-ghost:hover{background:var(--grad-gold)!important;color:#1a1200!important}
+.pkg-oro .btn-gold{background:var(--grad-gold)!important;background-size:200% auto!important;color:#1a1200!important}
+:root[data-theme="light"] .pkg-oro .btn-gold{color:#fff!important}
+:root[data-theme="light"] .beige .pkg-gala{--grad-gold:linear-gradient(135deg,#6e540d 0%,#b08a1e 35%,#8a6a12 55%,#c9a13a 75%,#6e540d 100%)}
+.ribbon{background:#000;color:#f5d77a;border-block:1px solid #d4af37}
 </style>
 </head>
 <body>
