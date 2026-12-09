@@ -896,6 +896,30 @@ footer p{color:var(--muted);font-size:.85rem}
   .reveal,.hero *{opacity:1!important;transform:none!important}
 }
 
+
+/* ---------- VIDEOS DE YOUTUBE EN ACTUACIÓN ---------- */
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid rgba(212,175,55,.55);border-radius:12px;overflow:hidden;
+  background:#000;cursor:pointer}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .3s,transform .5s}
+.yt:hover img{opacity:1;transform:scale(1.04)}
+.yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  padding-left:4px;font-size:1.3rem;color:#1a1200;background:linear-gradient(135deg,#a8801c,#f5d77a 45%,#d4af37);box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 0 6px rgba(212,175,55,.22)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.services .card:has(.card-video){display:flex;flex-direction:column}
+.card-video{margin-top:auto;padding-top:1.1rem}
+.card-video-t{margin-top:.55rem;font-size:.8rem;color:var(--muted)}
+.card-video-t a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+.comercial-video{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.4rem;align-items:start;margin-top:.6rem}
+.comercial-t{font-family:'Playfair Display',serif;font-size:1.15rem;color:#f5d77a;margin-bottom:.9rem}
+.comercial-mas{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:#c9ced6;margin-bottom:.5rem}
+.comercial-lista{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.yt-mini{position:relative;padding:0;border:1px solid rgba(201,206,214,.35);border-radius:8px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:16/9;transition:border-color .3s}
+.yt-mini img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .3s}
+.yt-mini span{position:absolute;left:0;right:0;bottom:0;padding:.9rem .5rem .3rem;font-size:.68rem;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.yt-mini:hover,.yt-mini.on{border-color:#d4af37}.yt-mini:hover img,.yt-mini.on img{opacity:1}
+.comercial-canal{display:inline-block;margin-top:.9rem;font-size:.82rem;color:#f5d77a}
+@media (max-width:760px){.comercial-video{grid-template-columns:1fr}}
+
 /* =========================================================
    UN SOLO COLOR: negro en modo oscuro, blanco en modo claro
    ========================================================= */
@@ -1190,11 +1214,21 @@ footer{border-top-color:var(--line)}
           <ul><li>Comerciales de TV y digitales</li><li>Imagen y vocero de marca</li><li>Contenido para redes sociales</li></ul>
         </div>
         <a href="#reserva" class="btn btn-negro" data-tipo="Comercial">Cotizar un comercial</a>
+        <div class="comercial-video">
+          <div class="comercial-main"><button type="button" class="yt" data-yt="ZWklfxmIBog" aria-label="Reproducir: Comercial de Clínica Internacional 2024"><img src="https://i.ytimg.com/vi/ZWklfxmIBog/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button></div>
+          <div class="comercial-info">
+            <p class="comercial-t" id="comercialT">Comercial de Clínica Internacional 2024</p>
+            <p class="comercial-mas">Más comerciales</p>
+            <div class="comercial-lista"><button type="button" class="yt-mini" data-yt="-ObqeRtXNII" data-t="Comercial PRIMAX 2024"><img src="https://i.ytimg.com/vi/-ObqeRtXNII/mqdefault.jpg" alt="" loading="lazy"><span>PRIMAX 2024</span></button><button type="button" class="yt-mini" data-yt="iEBesO1hbTA" data-t="Comercial Vodka de Cajón 2024"><img src="https://i.ytimg.com/vi/iEBesO1hbTA/mqdefault.jpg" alt="" loading="lazy"><span>Vodka de Cajón 2024</span></button><button type="button" class="yt-mini" data-yt="8S3ujivLmhI" data-t="Comercial Colchones Paraíso 2024"><img src="https://i.ytimg.com/vi/8S3ujivLmhI/mqdefault.jpg" alt="" loading="lazy"><span>Colchones Paraíso 2024</span></button><button type="button" class="yt-mini" data-yt="tuBiyuQ_Owg" data-t="Comercial INZPIRA 2024"><img src="https://i.ytimg.com/vi/tuBiyuQ_Owg/mqdefault.jpg" alt="" loading="lazy"><span>INZPIRA 2024</span></button></div>
+            <a class="comercial-canal" href="https://www.youtube.com/channel/UCYqLu6PQmXSxMJ7EaUKD4cA" target="_blank" rel="noopener">Ver todos en su canal de YouTube ›</a>
+          </div>
+        </div>
       </article>
       <article class="card reveal">
         <div class="icon">🎭</div>
         <h3>Novelas</h3>
         <p>Participación en telenovelas, dando vida a personajes con emoción y credibilidad.</p>
+        <div class="card-video"><button type="button" class="yt" data-yt="wwBrnW-AJNI" aria-label="Reproducir: Al Fondo hay sitio · 2024"><img src="https://i.ytimg.com/vi/wwBrnW-AJNI/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ Al Fondo hay sitio · 2024 · <a href="https://www.youtube.com/watch?v=wwBrnW-AJNI" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
       </article>
       <article class="card reveal d1">
         <div class="icon">🎞️</div>
@@ -1205,11 +1239,13 @@ footer{border-top-color:var(--line)}
         <div class="icon">🎵</div>
         <h3>Videoclips</h3>
         <p>Actuación en videos musicales, aportando historia y presencia a cada canción.</p>
+        <div class="card-video"><button type="button" class="yt" data-yt="Ics0yNq55Vs" aria-label="Reproducir: Videoclip"><img src="https://i.ytimg.com/vi/Ics0yNq55Vs/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ Videoclip · <a href="https://www.youtube.com/watch?v=Ics0yNq55Vs" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
       </article>
       <article class="card reveal d3">
         <div class="icon">🎥</div>
         <h3>Cortometrajes</h3>
         <p>Participación en cortometrajes y cine independiente, donde cada mirada cuenta.</p>
+        <div class="card-video"><button type="button" class="yt" data-yt="8iRgtw3y5wQ" aria-label="Reproducir: Cortometraje «Amistades Sinceras»"><img src="https://i.ytimg.com/vi/8iRgtw3y5wQ/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ Cortometraje «Amistades Sinceras» · <a href="https://www.youtube.com/watch?v=8iRgtw3y5wQ" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
       </article>
     </div>
     <div class="casting reveal">
@@ -1518,9 +1554,9 @@ footer{border-top-color:var(--line)}
     <!-- Videos propios: data-src (archivo .mp4) y data-poster (imagen de portada). Videos de YouTube: data-yt -->
     <div class="video-thumbs">
       <div class="thumb active reveal" data-src="videos/gaitas-navidad.mp4" data-poster="videos/gaitas-navidad.jpg"><div class="play"><span>▶</span></div><div class="label">🎄 Gaitas Navideñas</div></div>
-      <div class="thumb reveal" data-yt=""><div class="play"><span>▶</span></div><div class="label">Comerciales de TV</div></div>
-      <div class="thumb reveal d1" data-yt=""><div class="play"><span>▶</span></div><div class="label">Novelas y series</div></div>
-      <div class="thumb reveal d2" data-yt=""><div class="play"><span>▶</span></div><div class="label">Videoclips</div></div>
+      <div class="thumb reveal" data-yt="ZWklfxmIBog"><div class="play"><span>▶</span></div><div class="label">📺 Comercial · Clínica Internacional</div></div>
+      <div class="thumb reveal d1" data-yt="wwBrnW-AJNI"><div class="play"><span>▶</span></div><div class="label">🎭 Novela · Al Fondo hay sitio</div></div>
+      <div class="thumb reveal d2" data-yt="Ics0yNq55Vs"><div class="play"><span>▶</span></div><div class="label">🎵 Videoclip</div></div>
       <div class="thumb reveal d3" data-src="videos/cortometraje.mp4" data-poster="videos/cortometraje.jpg"><div class="play"><span>▶</span></div><div class="label">🎥 Cortometraje</div></div>
     </div>
   </div>
@@ -1928,6 +1964,25 @@ document.getElementById("again").addEventListener("click", () => {
   caja.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
   caja.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40){ ir(dx < 0 ? 1 : -1); auto(); } x0 = null; });
   pintar(); auto();
+})();
+
+// ===== Videos de YouTube en Actuación (se cargan al tocar) =====
+(function(){
+  function reproducir(btn, id){
+    btn.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video de Carlos Gonzales" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    btn.style.cursor = "default";
+  }
+  document.querySelectorAll("button.yt").forEach(b => b.addEventListener("click", () => {
+    if (!b.querySelector("iframe")) reproducir(b, b.dataset.yt);
+  }, ));
+  const principal = document.querySelector(".comercial-main .yt"), titulo = document.getElementById("comercialT");
+  document.querySelectorAll(".yt-mini").forEach(m => m.addEventListener("click", () => {
+    document.querySelectorAll(".yt-mini").forEach(x => x.classList.remove("on"));
+    m.classList.add("on");
+    principal.dataset.yt = m.dataset.yt;
+    titulo.textContent = m.dataset.t;
+    reproducir(principal, m.dataset.yt);
+  }));
 })();
 </script>
 </body>
