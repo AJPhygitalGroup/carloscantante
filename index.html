@@ -529,7 +529,8 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.6rem 0 1rem}
 .portada .linea{width:60%;height:1px;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
 .libro-autor{font-family:'Cinzel Decorative',serif;font-size:.95rem;letter-spacing:.12em;color:#eef1f5}
 .sello{margin-top:.6rem;font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;color:#c9ced6;padding:.3rem .8rem;border:1px solid rgba(201,206,214,.4);border-radius:999px}
-.contra-frase{font-style:italic;font-size:.85rem;color:#c9ced6}
+.contra-frase{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.95rem,1.6vw,1.12rem);line-height:1.55;color:#eef1f5}
+.contraportada .linea{width:50%;height:1px;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
 /* brillo que recorre la portada */
 .portada-in::after{content:"";position:absolute;inset:-40px -30px;background:linear-gradient(105deg,transparent 40%,rgba(255,240,200,.18) 50%,transparent 60%);
   background-size:250% 100%;animation:brillo-libro 6s ease-in-out infinite;pointer-events:none}
@@ -944,6 +945,7 @@ footer{border-top-color:var(--line)}
       <li><a href="#actuacion">Actuación</a></li>
       <li><a href="#musica">Música</a></li>
       <li><a href="#poemas">Poemas</a></li>
+      <li><a href="#reconocimientos">Reconocimientos</a></li>
       <li><a href="#videos">Videos</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -1451,8 +1453,9 @@ footer{border-top-color:var(--line)}
             <div class="cara dorso contraportada">
               <div class="portada-in">
                 <span class="orn">✦</span>
+                <p class="contra-frase">«Cada poema es una lágrima, un deseo, una ilusión, un sentimiento en forma de texto.»</p>
+                <span class="linea"></span>
                 <p class="libro-autor">Carlos González</p>
-                <p class="contra-frase">Poemas para acariciar el alma</p>
               </div>
             </div>
           </div>
@@ -1464,6 +1467,22 @@ footer{border-top-color:var(--line)}
         <button type="button" class="libro-btn" id="libroNext" aria-label="Página siguiente">›</button>
       </div>
     </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECONOCIMIENTOS: reemplaza año, nombre e institución en cada tarjeta ================= -->
+<section class="section reconocimientos" id="reconocimientos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Trayectoria</span>
+      <h2>Premios y <span class="gold-text">reconocimientos</span></h2>
+      <p>Cada reconocimiento es un agradecimiento al público y a quienes han confiado en mi trabajo.</p>
+    </div>
+    <div class="premios-grid">
+      <article class="premio reveal"><div class="trofeo">🏆</div><span class="anio">Año</span><h3>Nombre del reconocimiento</h3><p>Institución o evento que lo otorgó</p></article>
+      <article class="premio reveal d1"><div class="trofeo">🎖️</div><span class="anio">Año</span><h3>Nombre del reconocimiento</h3><p>Institución o evento que lo otorgó</p></article>
+      <article class="premio reveal d2"><div class="trofeo">⭐</div><span class="anio">Año</span><h3>Nombre del reconocimiento</h3><p>Institución o evento que lo otorgó</p></article>
     </div>
   </div>
 </section>
