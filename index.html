@@ -919,6 +919,10 @@ footer p{color:var(--muted);font-size:.85rem}
 .yt-mini:hover,.yt-mini.on{border-color:#d4af37}.yt-mini:hover img,.yt-mini.on img{opacity:1}
 .comercial-canal{display:inline-block;margin-top:.9rem;font-size:.82rem;color:#f5d77a}
 @media (max-width:760px){.comercial-video{grid-template-columns:1fr}}
+.yt.yt-short{aspect-ratio:9/16;width:min(100%,236px);margin:0 auto}
+.shorts-nav{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:.6rem;font-size:.8rem;color:var(--muted)}
+.shorts-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold-2);font-size:1.2rem;line-height:1;cursor:pointer;transition:.25s}
+.shorts-btn:hover{background:var(--grad-gold);color:#1a1200}
 
 /* =========================================================
    UN SOLO COLOR: negro en modo oscuro, blanco en modo claro
@@ -1231,9 +1235,18 @@ footer{border-top-color:var(--line)}
         <div class="card-video"><button type="button" class="yt" data-yt="wwBrnW-AJNI" aria-label="Reproducir: Al Fondo hay sitio · 2024"><img src="https://i.ytimg.com/vi/wwBrnW-AJNI/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ Al Fondo hay sitio · 2024 · <a href="https://www.youtube.com/watch?v=wwBrnW-AJNI" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
       </article>
       <article class="card reveal d1">
-        <div class="icon">🎞️</div>
-        <h3>Series</h3>
-        <p>Personajes en series de televisión y plataformas, con disciplina de set y entrega total.</p>
+        <div class="icon">📱</div>
+        <h3>Shorts</h3>
+        <p>Clips cortos de mis escenas y comerciales, listos para ver en un minuto.</p>
+        <div class="card-video shorts" id="shorts" data-lista='[["HO2NlAXOhhM", "Novela «Al Fondo hay sitio»"], ["pa_iHbu7pTw", "Comercial de Licorerías Unidas"], ["qMCjQIojfEM", "Licorerías Unidas 2024"], ["mjbcDkdfnGM", "Short · septiembre 2024"], ["X87_JVt7OEU", "Short · septiembre 2024"], ["YjynK0dA9rM", "Short · septiembre 2024"], ["6WcIyC8V4sk", "Short · septiembre 2024"], ["58mxn1btOsw", "Short · septiembre 2024"], ["cemQZQhzMoM", "Short · septiembre 2024"], ["Ax2wQ2CKW38", "Short · septiembre 2024"], ["KAxBnWQdLgA", "Short · septiembre 2024"], ["fKuVgVaAcbs", "Short · septiembre 2024"], ["jyy81XC44RM", "Short · septiembre 2024"], ["BiJwcurzOHE", "Short · julio 2024"]]'>
+          <button type="button" class="yt yt-short" data-yt="HO2NlAXOhhM" aria-label="Reproducir: Novela «Al Fondo hay sitio»"><img src="https://i.ytimg.com/vi/HO2NlAXOhhM/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button>
+          <div class="shorts-nav">
+            <button type="button" class="shorts-btn" id="shortsPrev" aria-label="Short anterior">‹</button>
+            <span id="shortsN">1 / 14</span>
+            <button type="button" class="shorts-btn" id="shortsNext" aria-label="Short siguiente">›</button>
+          </div>
+          <p class="card-video-t"><span id="shortsT">▶ Novela «Al Fondo hay sitio»</span> · <a id="shortsLink" href="https://www.youtube.com/shorts/HO2NlAXOhhM" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        </div>
       </article>
       <article class="card reveal d2">
         <div class="icon">🎵</div>
@@ -1983,6 +1996,27 @@ document.getElementById("again").addEventListener("click", () => {
     titulo.textContent = m.dataset.t;
     reproducir(principal, m.dataset.yt);
   }));
+})();
+
+// ===== Shorts de YouTube =====
+(function(){
+  const caja = document.getElementById("shorts");
+  if (!caja) return;
+  const lista = JSON.parse(caja.dataset.lista), btn = caja.querySelector(".yt-short");
+  const n = document.getElementById("shortsN"), t = document.getElementById("shortsT"), a = document.getElementById("shortsLink");
+  let i = 0;
+  function mostrar(){
+    const [id, titulo] = lista[i];
+    btn.dataset.yt = id;
+    btn.setAttribute("aria-label", "Reproducir: " + titulo);
+    btn.style.cursor = "pointer";
+    btn.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span>`;
+    n.textContent = `${i + 1} / ${lista.length}`;
+    t.textContent = "▶ " + titulo;
+    a.href = "https://www.youtube.com/shorts/" + id;
+  }
+  document.getElementById("shortsNext").addEventListener("click", () => { i = (i + 1) % lista.length; mostrar(); });
+  document.getElementById("shortsPrev").addEventListener("click", () => { i = (i - 1 + lista.length) % lista.length; mostrar(); });
 })();
 </script>
 </body>
