@@ -1133,7 +1133,7 @@ html:not([lang="en"]) .libro-nota{display:none}
     </div>
   </div>
   <figure class="hero-foto">
-    <img src="retrato-carlos.webp" alt="Carlos González sentado sobre letras doradas de su nombre en un escenario, con máscaras de teatro y un poema">
+    <img src="retrato-carlos.webp" data-en="retrato-carlos-en.webp" alt="Carlos González sentado sobre letras doradas de su nombre en un escenario, con máscaras de teatro y un poema">
   </figure>
   <div class="via" aria-hidden="true"></div>
   <div class="tren">
@@ -1959,7 +1959,7 @@ html:not([lang="en"]) .libro-nota{display:none}
         <span id="libroEstado">Portada · toca el libro para abrirlo</span>
         <button type="button" class="libro-btn" id="libroNext" aria-label="Página siguiente">›</button>
       </div>
-      <p class="libro-nota" lang="en">The poems are shown in their original language, Spanish.</p>
+      <p class="libro-nota" lang="en">English translations of the original Spanish poems. “The Immigrant’s Burden” is shown in Spanish.</p>
     </div>
     </div>
   </div>
@@ -2549,8 +2549,21 @@ carrusel("clips", ".yt", "https://www.youtube.com/watch?v=");
 
 // ===== Idioma: español / inglés =====
 // Para traducir un texto nuevo, agrega aquí  "texto en español": "texto en inglés".
-// Lo que no está en la lista se queda en español (los poemas, a propósito).
+// Lo que no está en la lista se queda en español.
 const INGLES = {
+ "Poemas para acariciar el alma": "Poems to Caress the Soul",
+ "Laureles por emigrar": "Laurels of Emigration",
+ "Aunque tú no me conozcas": "Though You Do Not Know Me",
+ "La carga de un inmigrante": "The Immigrant’s Burden",
+ "Resiliencia": "Resilience",
+ "Un amigo": "A Friend",
+ "Gritos de libertad": "Cries of Freedom",
+ "Octubre de 2026": "October 2026",
+ "Diciembre de 2026": "December 2026",
+ "Agosto de 2023": "August 2023",
+ "Septiembre de 2025": "September 2025",
+ "10 de enero de 2026": "January 10, 2026",
+ "Virginia, Estados Unidos": "Virginia, United States",
  "Carlos González · Actor, Productor, Cantante, Compositor y Poeta": "Carlos González · Actor, Producer, Singer, Songwriter and Poet",
  "Carlos González: actor de comerciales, novelas, series, videoclips y cortometrajes; productor, cantante, compositor y poeta.": "Carlos González: actor in commercials, telenovelas, series, music videos and short films; producer, singer, songwriter and poet.",
  "Inicio": "Home",
@@ -2792,13 +2805,44 @@ const INGLES = {
  "Carlos González. Hecho con arte y pasión ✦": "Carlos González. Made with art and passion ✦",
  "Escríbeme por WhatsApp": "Message me on WhatsApp"
 };
+// Poemas en inglés: número de página del libro -> un verso por línea, en el mismo orden que en español.
+// Las páginas que no están aquí (8 a 15, «La carga de un inmigrante») se quedan en español.
+const POEMAS_EN = {
+1: ["Can a place ever ease the sorrow and the suffering", "of one who, undaunted, takes refuge in that home?", "Can his pain be soothed when, drowning in memories,", "his weary efforts wear thin, tired of walking on?", "Can memory ever cease, stop being a burden,", "while bitter sadness skims the best from his journey?", "Can weariness quiet the weeping that overwhelms him,", "the great knot in his throat that smothers his breath?"],
+2: ["Can an immigrant walk and earn like everyone else", "while he rises from the mud, striving to stand out?", "And if he does arrive, will he be welcomed", "after he, nearly defeated, managed to raise his flag?", "It is so easy to judge not knowing where you come from,", "not knowing the scorn that you learned to endure,", "nor how much it cost to earn your well-deserved laurels,", "overcoming every hardship, striving to shine."],
+3: ["In silence I keep the fire", "that runs wild within my chest,", "for I always give your name", "to the breeze that calls to you.", "I gaze at you and never reach you,", "yet my faith never falters;", "I am a restless dream", "that settles in your shadow."],
+4: ["You walk by without noticing me,", "like a star out of focus,", "yet I try to imagine you", "when the dawn comes undone.", "My destiny is to wait for you,", "even if the world is mistaken;", "for my love longs to hold you", "even if your soul never touches me."],
+5: ["I follow you in my thoughts,", "like a river that enfolds you,", "and in secret what I feel", "embroiders itself upon my lips.", "It is a sweet suffering", "that runs wild within my chest,", "a silent vow", "that settles into the night."],
+6: ["If one day you were to know", "that my voice drowns for you,", "perhaps it would be born in your hands", "like a light that never finds harbor.", "But my doubts are barriers", "that my own heart raises,", "for you would see me trembling", "if I drew close to your lips."],
+7: ["I will go on with my hope,", "though time itself may come apart,", "for my love never grows weary", "nor loses its way in the dark.", "If destiny brought us together", "over a glass of red wine,", "you would know that I have loved you", "though you do not know me."],
+16: ["After wanting so much to forget you,", "I managed to remember you without so much pain.", "I realized it late, after saying your name,", "not denying that I still long for your love.", "I avoid thinking of what we lived", "so as not to embitter my raw existence,", "for remembering hurts and makes me relive", "moments of anguish and so much suffering.", "I used to seek you, wanting to return,", "but I have overcome those mad longings,"],
+17: ["and though I won’t deny you still tempt me,", "I would be a fool to fall again.", "On the streets I avoid crossing your path", "and passing by places that bring back your memory;", "it hurts to know that I bet it all on you", "while you, against me, were winning the game.", "Now I understand that I won as well,", "for the bitter experience made me stronger.", "Here I am again, with drive and with faith,", "betting once more, but with prudence."],
+18: ["A friend is that embrace", "in moments of joy,", "a handkerchief on sad nights,", "languid and somber;", "that support, that crutch", "where our guilt comes to rest,", "and the keeper of the sorrows", "that we anxiously hide."],
+19: ["The energy and the drive", "that lift up my emotions,", "and a light that clears my doubts", "in struggles and indecision.", "A friend is a jewel", "kept in a delicate case,", "who can read your anguish", "without hearing it from you."],
+20: ["The one who is glad", "when success comes to you,", "and fills you with energy", "with the embrace they give.", "The first person", "you call when you are sad,", "but also the first", "to tell what you have done."],
+21: ["An accomplice and companion", "in the wildest adventures,", "and the perfect architect", "of carefully planned madness;", "and when the moment comes", "to say goodbye, there is no rush,", "because what matters more", "are our tears and our laughter."],
+22: ["Amid powerful explosions", "and a tense darkness,", "hearts awakened,", "thirsting for freedom.", "Convictions thundered", "like an anthem in the city,", "and the nations rose up", "with memory and dignity."],
+23: ["Twenty-seven long years", "of rule and submission,", "where fear did its damage", "under false redemption.", "Deceptions were painted", "as a holy revolution,", "but hunger, in its anger,", "stood up to the imposition."],
+24: ["Chávez was the burning voice", "of a seductive strongman,", "he promised to save lives", "and sowed control and fire.", "Then power without limits", "was shamelessly inherited,", "and Maduro deepened the wound", "with abuse and with terror."],
+25: ["The homeland silently asked", "for bread, justice, education,", "while immense power", "bargained with its corruption.", "But the people, firm and tense,", "grew tired of humiliation,", "and broke with one immense step", "the gag and the prison."],
+26: ["It was no coup, no betrayal,", "it was an outcry turned to song,", "it was the streets in rebellion", "singing out their reason.", "With no rifle and no surrender,", "with no strongman and no master,", "oppression was overthrown", "by a conscience united."],
+27: ["The tyrant’s throne trembled", "before the people’s song,", "there was no human decree", "that could have saved it.", "Power was left profaned", "before the people’s awakening,", "and from hand to hand fell", "the lie of those who rule."],
+28: ["Let this victory be sung", "with drums and with reason,", "let it be written in memory", "as a pact and a lesson.", "No more false rhetoric", "nor messiahs in office,", "the nation forges its history", "with justice and resolve."],
+29: ["Today Venezuela sets right", "its destiny and its truth,", "it no longer begs, no longer endures,", "it cries out for its freedom.", "This cry grows into a giant", "and no one will silence it now.", "When a people open their eyes", "they will not be bent again."],
+30: ["January 3rd will be a date", "of grateful remembrance,", "for they cried out with spirit:", "let oppression die.", "Let it be heard around the world,", "let the borders resound,", "let socialism die", "and long live Venezuela."]
+};
 (function(){
   const raiz = document.documentElement, boton = document.getElementById("langToggle");
   const ATRIBUTOS = ["alt", "aria-label", "title", "placeholder"];
-  const POEMAS = ".pagina:not(.pag-titulo):not(.pag-pronto)";
-  const FUERA = "script,style," + POEMAS + ",.lang-toggle,.libro-nota";
+  const versos = new Map();                                 // verso del libro -> su versión en inglés
+  document.querySelectorAll(".pagina").forEach(p => {
+    const v = [...p.querySelectorAll(".v")], en = POEMAS_EN[p.querySelector(".folio")?.textContent];
+    if (en && en.length === v.length) v.forEach((e, i) => versos.set(e, en[i]));
+    else if (v.length){ p.classList.add("sin-traducir"); p.lang = "es"; }
+  });
+  const FUERA = "script,style,.sin-traducir,.lang-toggle,.libro-nota,.premio em";
   const textos = new WeakMap(), atributos = new WeakMap();   // guardan el original en español
-  document.querySelectorAll(POEMAS + ",.libro-titulo,.pag-titulo h4,.indice p:not(.indice-t):not(.pronto) span").forEach(e => e.lang = "es");
+  const portada = document.querySelector(".hero-foto img"), portadaEs = portada.getAttribute("src");
 
   function buscar(t){
     if (Object.hasOwn(INGLES, t)) return INGLES[t];
@@ -2815,7 +2859,8 @@ const INGLES = {
     if (!n.parentElement || n.parentElement.closest(FUERA)) return;
     if (!en){ if (textos.has(n)) { n.data = textos.get(n); textos.delete(n); } return; }
     const limpio = n.data.trim().replace(/\s+/g, " ");
-    const r = limpio && !textos.has(n) && buscar(limpio);
+    const verso = n.parentElement.closest(".v");
+    const r = limpio && !textos.has(n) && (verso ? versos.get(verso) : buscar(limpio));
     if (r){ textos.set(n, n.data); n.data = n.data.match(/^\s*/)[0] + r + n.data.match(/\s*$/)[0]; }
   }
   function nodoElemento(e, en){
@@ -2842,6 +2887,7 @@ const INGLES = {
     recorrer(document.body, en);
     document.title = en ? buscar(tituloEs) : tituloEs;
     meta.content = en ? buscar(metaEs) : metaEs;
+    portada.src = en ? portada.dataset.en : portadaEs;
     boton.setAttribute("aria-label", en ? "Cambiar a español" : "Switch to English");
     enlacesWa();
   }
