@@ -502,7 +502,7 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.6rem 0 1rem}
 .orn{display:block;text-align:center;font-size:1.5rem;color:#a8801c;line-height:1}
 .indice{width:100%;margin-top:auto;font-size:.78rem;text-align:left}
 .indice-t{font-family:'Cinzel Decorative',serif;text-align:center;color:#6e540d;margin-bottom:.4rem;font-size:.8rem}
-.indice p:not(.indice-t){display:flex;align-items:baseline;gap:.4rem;margin:.25rem 0}
+.indice p:not(.indice-t){display:flex;align-items:baseline;gap:.4rem;margin:.12rem 0}
 .indice i{flex:1;border-bottom:1px dotted #a8955f}
 .indice .pronto{color:#9a8a68;font-style:italic}
 .pag-pronto{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.8rem}
@@ -513,6 +513,10 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.6rem 0 1rem}
 .estrofa{text-align:center;font-size:clamp(.78rem,1.3vw,.92rem);line-height:1.55}
 .estrofa .v{padding-left:0;text-indent:0;margin-bottom:.1em}
 .pag-estrofa .autoria{text-align:center}
+.firma{display:flex;align-items:center;justify-content:flex-end;gap:.7rem;margin-top:.8rem}
+.firma .autoria{margin:0}
+.pag-estrofa .firma{justify-content:center;margin-top:.4rem}
+.tintero{display:block;width:58px;height:auto;flex:none;opacity:.92;pointer-events:none}
 /* portada de cuero azul marino con oro */
 .portada,.contraportada{color:#f5d77a;
   background:radial-gradient(ellipse at 30% 18%,rgba(255,255,255,.10),transparent 55%),
@@ -553,7 +557,8 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.6rem 0 1rem}
 @media (max-width:900px){.poesia-grid{grid-template-columns:1fr}.foto-poeta{max-width:440px;margin:0 auto 1rem}}
 
 /* ---------- PREMIOS ---------- */
-.premios-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.6rem}
+.premios-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6rem}
+.premios-grid .premio{flex:1 1 230px;max-width:280px}
 .premio{text-align:center;padding:2.2rem 1.6rem;border-radius:var(--radius);background:rgba(var(--fg-rgb),.05);
   border:1px solid rgba(212,175,55,.5);border-bottom:3px solid var(--line);transition:transform .4s,box-shadow .4s}
 .premio:hover{transform:translateY(-8px);box-shadow:0 20px 45px rgba(0,0,0,.35),0 0 30px rgba(212,175,55,.25)}
@@ -562,6 +567,20 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.6rem 0 1rem}
 .premio .anio{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2)}
 .premio h3{font-size:1.25rem;margin:.3rem 0 .4rem;color:var(--white)}
 .premio p{font-size:.9rem;color:var(--muted)}
+.premios-grid .premio{perspective:900px}
+.premio-img{--rx:4deg;--ry:-7deg;--gx:30%;--gy:20%;position:relative;display:block;margin:-.4rem -.2rem 1.4rem;padding:11px;border-radius:3px;aspect-ratio:4/3;
+  background:linear-gradient(135deg,#4a3606 0%,#d9b44a 18%,#fff0b8 30%,#a8801c 48%,#f0cf6a 66%,#6e540d 84%,#c9a13a 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,240,184,.7),inset 0 0 0 4px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.6),
+             0 2px 0 #3a2800,0 18px 30px -6px rgba(0,0,0,.65),0 0 24px rgba(212,175,55,.18);
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.premio-img img{width:100%;height:100%;object-fit:contain;display:block;background:#0c0c0c;padding:6px;
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.55),0 0 0 2px #2a1e02,inset 0 3px 8px rgba(0,0,0,.8);transform:translateZ(14px)}
+.premio-img::after{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+  background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,248,214,.45),transparent 45%);transition:opacity .3s}
+.premio:hover .premio-img{box-shadow:inset 0 0 0 1px rgba(255,240,184,.7),inset 0 0 0 4px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.6),
+             0 2px 0 #3a2800,0 28px 40px -8px rgba(0,0,0,.75),0 0 34px rgba(212,175,55,.35)}
+@media (prefers-reduced-motion:reduce){.premio-img{transition:none}}
+.premio p em{font-style:italic;color:var(--gold-2)}
 
 
 /* ================= ELEMENTOS DE CINE ANIMADOS ================= */
@@ -734,6 +753,8 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.6rem 0 1rem}
 
 /* 'Sobre mí' sin foto: texto centrado en una columna */
 .intro-grid.sin-foto{grid-template-columns:1fr;max-width:860px}
+.intro-grid.sin-foto .intro-text{text-align:center}
+.intro-grid.sin-foto .intro-text .eyebrow{justify-content:center}
 
 /* ---------- TESTIMONIOS ---------- */
 .testimonials{background:linear-gradient(180deg,var(--navy) 0%,var(--wine) 140%)}
@@ -798,10 +819,35 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.6rem 0 1rem}
 .booking-info p{color:var(--silver-2);margin-bottom:1.2rem}
 .steps{list-style:none;margin:2rem 0;counter-reset:s}
 .steps li{counter-increment:s;display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.3rem}
-.steps li::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-  font-family:'Playfair Display',serif;font-weight:700;color:#111;background:var(--grad-silver);border:2px solid var(--line)}
+.steps li::before{content:"";flex:none;width:42px;height:42px;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M9.5 21.5l7 7L31 11' fill='none' stroke='%231a1200' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9.5 21.5l7 7L31 11' fill='none' stroke='%23fffaf0' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/78% no-repeat,radial-gradient(circle at 32% 28%,#fff3c4 0%,#e9c65a 30%,#b8902a 62%,#6e540d 100%);
+  border:1.5px solid #f5d77a;box-shadow:0 0 0 3px rgba(212,175,55,.18),0 6px 16px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.25)}
 .steps strong{color:var(--white);display:block}
 .steps span{color:var(--muted);font-size:.92rem}
+/* ===== Elementos de rodaje (Trabajemos juntos) ===== */
+.rodaje{display:flex;align-items:flex-end;justify-content:space-between;gap:.6rem;margin-top:1.6rem;padding:1.2rem 0 .4rem;border-top:1px solid rgba(212,175,55,.25);filter:drop-shadow(0 6px 14px rgba(212,175,55,.18))}
+.rodaje svg{display:block;height:auto}
+.rj-foco{width:22%;max-width:110px;overflow:visible}
+.rj-claqueta{width:24%;max-width:118px}
+.rj-rollo{position:relative;width:22%;max-width:104px}
+.rj-reel{width:100%;animation:rjGira 6s linear infinite}
+.rj-silla{width:20%;max-width:96px}
+.rj-cabeza{transform-box:view-box;transform-origin:43px 34px;animation:rjFoco 5s ease-in-out infinite}
+.rj-haz{animation:rjHaz 2.6s ease-in-out infinite}
+.rj-brazo{transform-box:view-box;transform-origin:8px 36px;animation:rjClaqueta 3.2s ease-in-out infinite}
+.rj-cinta{position:absolute;left:50%;bottom:-6px;width:150%;height:16px;transform:translateX(-12%);border-radius:2px;
+  background:repeating-linear-gradient(90deg,#0b0b0b 0 4px,transparent 4px 10px) 0 2px/100% 3px no-repeat,
+             repeating-linear-gradient(90deg,#0b0b0b 0 4px,transparent 4px 10px) 0 11px/100% 3px no-repeat,
+             linear-gradient(135deg,#e2bc4f,#8a6a12);
+  animation:rjCinta 1.2s linear infinite}
+@keyframes rjGira{to{transform:rotate(360deg)}}
+@keyframes rjFoco{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes rjHaz{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes rjClaqueta{0%,62%,100%{transform:rotate(-24deg)}70%{transform:rotate(0)}74%{transform:rotate(-6deg)}78%{transform:rotate(0)}}
+@keyframes rjCinta{to{background-position:10px 2px,10px 11px,0 0}}
+:root[data-theme="light"] .rodaje{filter:drop-shadow(0 4px 10px rgba(110,84,13,.25))}
+@media (prefers-reduced-motion:reduce){.rj-reel,.rj-cabeza,.rj-haz,.rj-brazo,.rj-cinta{animation:none}}
+
 .avail{display:inline-flex;align-items:center;gap:.6rem;background:rgba(212,175,55,.10);border:1px solid rgba(212,175,55,.45);padding:.6rem 1rem;border-radius:999px;font-size:.85rem;color:var(--gold-2)}
 .avail i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
@@ -909,6 +955,16 @@ footer p{color:var(--muted);font-size:.85rem}
 .card-video{margin-top:auto;padding-top:1.1rem}
 .card-video-t{margin-top:.55rem;font-size:.8rem;color:var(--muted)}
 .card-video-t a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+/* Actuación: Novelas, Shorts, Videoclips y Cortometrajes con cuadros iguales y alineados */
+#actuacion .card-video .yt,#actuacion .card-video .yt.yt-short{aspect-ratio:16/9;width:100%;margin:0}
+#actuacion .card-video .yt img{width:100%;height:100%;object-fit:cover}
+#actuacion .card-video .yt.yt-short img{object-fit:contain;background:#000}
+#actuacion .card-video .card-video-t{min-height:3.4em}
+#actuacion .card-video:not(:has(.shorts-nav)) .card-video-t{min-height:calc(3.4em + 34px + .6rem)}
+.musica-video{margin-top:0;padding:.3rem 0 1.3rem}
+.pkg .musica-video .yt{aspect-ratio:16/9;width:100%}
+.pkg .musica-video .yt img{object-fit:cover}
+.pkg .musica-video .card-video-t{min-height:3.4em}
 .comercial-video{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.4rem;align-items:start;margin-top:.6rem}
 .comercial-t{font-family:'Playfair Display',serif;font-size:1.15rem;color:#f5d77a;margin-bottom:.9rem}
 .comercial-mas{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:#c9ced6;margin-bottom:.5rem}
@@ -941,7 +997,7 @@ footer p{color:var(--muted);font-size:.85rem}
   background:#fff!important}
 footer{border-top-color:var(--line)}
 
-/* tarjetas Cantante, Compositor y Gran Gala */
+/* tarjetas Cantante, Compositor y Presentación en TV */
 :root .pkg.pkg-plata,:root .pkg.pkg-oro,:root .pkg.pkg-gala{
   background:#000!important;border:1px solid rgba(212,175,55,.55)!important;
   box-shadow:0 18px 40px rgba(0,0,0,.55)!important;padding:2.2rem 1.8rem}
@@ -950,14 +1006,15 @@ footer{border-top-color:var(--line)}
 :root .pkg.pkg-oro.featured{border-width:1.5px!important;border-color:var(--gold)!important}
 .pkg-gala .telon,.pkg-gala::after{display:none!important}
 .pkg-plata::before,.pkg-oro::before{background:linear-gradient(105deg,transparent 35%,rgba(212,175,55,.16) 48%,transparent 62%);background-size:250% 100%}
-.pkg-plata h3,.pkg-oro h3{color:var(--white)!important;text-shadow:none!important}
+.pkg-plata h3:not(.gold-text),.pkg-oro h3:not(.gold-text){color:var(--white)!important;text-shadow:none!important}
+.pkg h3.gold-text{color:transparent!important;text-shadow:none!important}
 .pkg-plata .tier,.pkg-oro .tier,.pkg-gala .tier{color:var(--gold)!important}
 .pkg-plata p,.pkg-plata ul,.pkg-oro p,.pkg-oro ul,.pkg-gala p,.pkg-gala ul{color:var(--silver-2)!important}
 .pkg-plata li::before,.pkg-oro li::before,.pkg-gala li::before{color:var(--gold)!important}
 .pkg-plata .btn-ghost,.pkg-gala .btn-ghost{border-color:var(--gold)!important;color:var(--white)!important;background:transparent!important}
 .pkg-plata .btn-ghost:hover,.pkg-gala .btn-ghost:hover{background:var(--grad-gold)!important;color:#1a1200!important}
-.pkg-oro .btn-gold{background:var(--grad-gold)!important;background-size:200% auto!important;color:#1a1200!important}
-:root[data-theme="light"] .pkg-oro .btn-gold{color:#fff!important}
+.pkg .btn-gold{background:var(--grad-gold)!important;background-size:200% auto!important;color:#1a1200!important;border:0!important}
+:root[data-theme="light"] .pkg .btn-gold{color:#fff!important}
 :root[data-theme="light"] .beige .pkg-gala{--grad-gold:linear-gradient(135deg,#6e540d 0%,#b08a1e 35%,#8a6a12 55%,#c9a13a 75%,#6e540d 100%)}
 .ribbon{background:#000;color:#f5d77a;border-block:1px solid #d4af37}
 </style>
@@ -1141,7 +1198,7 @@ footer{border-top-color:var(--line)}
     <div class="intro-text">
       <span class="eyebrow reveal">Bienvenidos a mi mundo</span>
       <h2 class="reveal d1">Nací para el escenario,<br><span class="gold-text">vivo para contar historias</span></h2>
-      <p class="reveal d1">Hay personas que actúan, y hay personas que <strong>se convierten en el personaje</strong>. Desde que tengo memoria, la cámara y el escenario han sido mi hogar, y emocionar al público, mi mayor recompensa.</p>
+      <p class="reveal d1">Hay personas que actúan y hay personas que <strong>se convierten en el personaje</strong>. Desde que tengo memoria, la cámara y el escenario han sido mi hogar, y emocionar al público, mi mayor recompensa.</p>
       <p class="reveal d2">Mi gran pasión es la <strong>actuación</strong>: he dado vida a personajes en comerciales de televisión, novelas, series, videoclips y cortometrajes, buscando siempre la verdad en cada escena.</p>
     </div>
   </div>
@@ -1223,7 +1280,7 @@ footer{border-top-color:var(--line)}
           <div class="comercial-info">
             <p class="comercial-t" id="comercialT">Comercial de Clínica Internacional 2024</p>
             <p class="comercial-mas">Más comerciales</p>
-            <div class="comercial-lista"><button type="button" class="yt-mini" data-yt="-ObqeRtXNII" data-t="Comercial PRIMAX 2024"><img src="https://i.ytimg.com/vi/-ObqeRtXNII/mqdefault.jpg" alt="" loading="lazy"><span>PRIMAX 2024</span></button><button type="button" class="yt-mini" data-yt="iEBesO1hbTA" data-t="Comercial Vodka de Cajón 2024"><img src="https://i.ytimg.com/vi/iEBesO1hbTA/mqdefault.jpg" alt="" loading="lazy"><span>Vodka de Cajón 2024</span></button><button type="button" class="yt-mini" data-yt="8S3ujivLmhI" data-t="Comercial Colchones Paraíso 2024"><img src="https://i.ytimg.com/vi/8S3ujivLmhI/mqdefault.jpg" alt="" loading="lazy"><span>Colchones Paraíso 2024</span></button><button type="button" class="yt-mini" data-yt="tuBiyuQ_Owg" data-t="Comercial INZPIRA 2024"><img src="https://i.ytimg.com/vi/tuBiyuQ_Owg/mqdefault.jpg" alt="" loading="lazy"><span>INZPIRA 2024</span></button></div>
+            <div class="comercial-lista"><button type="button" class="yt-mini" data-yt="bm3GnqkRrDQ" data-t="Comercial de Multibióticos 2023"><img src="https://i.ytimg.com/vi/bm3GnqkRrDQ/mqdefault.jpg" alt="" loading="lazy"><span>Multibióticos 2023</span></button><button type="button" class="yt-mini" data-yt="EKS2OnKl1N0" data-t="Comercial Sano en Casa · Falabella"><img src="https://i.ytimg.com/vi/EKS2OnKl1N0/mqdefault.jpg" alt="" loading="lazy"><span>Sano en Casa · Falabella</span></button><button type="button" class="yt-mini" data-yt="-ObqeRtXNII" data-t="Comercial PRIMAX 2024"><img src="https://i.ytimg.com/vi/-ObqeRtXNII/mqdefault.jpg" alt="" loading="lazy"><span>PRIMAX 2024</span></button><button type="button" class="yt-mini" data-yt="iEBesO1hbTA" data-t="Comercial Vodka de Cajón 2024"><img src="https://i.ytimg.com/vi/iEBesO1hbTA/mqdefault.jpg" alt="" loading="lazy"><span>Vodka de Cajón 2024</span></button><button type="button" class="yt-mini" data-yt="8S3ujivLmhI" data-t="Comercial Colchones Paraíso 2024"><img src="https://i.ytimg.com/vi/8S3ujivLmhI/mqdefault.jpg" alt="" loading="lazy"><span>Colchones Paraíso 2024</span></button><button type="button" class="yt-mini" data-yt="tuBiyuQ_Owg" data-t="Comercial INZPIRA 2024"><img src="https://i.ytimg.com/vi/tuBiyuQ_Owg/mqdefault.jpg" alt="" loading="lazy"><span>INZPIRA 2024</span></button></div>
             <a class="comercial-canal" href="https://www.youtube.com/channel/UCYqLu6PQmXSxMJ7EaUKD4cA" target="_blank" rel="noopener">Ver todos en su canal de YouTube ›</a>
           </div>
         </div>
@@ -1232,27 +1289,35 @@ footer{border-top-color:var(--line)}
         <div class="icon">🎭</div>
         <h3>Novelas</h3>
         <p>Participación en telenovelas, dando vida a personajes con emoción y credibilidad.</p>
-        <div class="card-video"><button type="button" class="yt" data-yt="wwBrnW-AJNI" aria-label="Reproducir: Al fondo hay sitio · 2024"><img src="https://i.ytimg.com/vi/wwBrnW-AJNI/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ Al fondo hay sitio · 2024 · <a href="https://www.youtube.com/watch?v=wwBrnW-AJNI" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
+        <div class="card-video"><button type="button" class="yt" data-yt="HO2NlAXOhhM" aria-label="Reproducir: Al fondo hay sitio · 2024"><img src="https://i.ytimg.com/vi/HO2NlAXOhhM/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ Al fondo hay sitio · 2024 · <a href="https://www.youtube.com/shorts/HO2NlAXOhhM" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
       </article>
       <article class="card reveal d1">
         <div class="icon">📱</div>
         <h3>Shorts</h3>
         <p>Clips cortos de mis escenas y comerciales, listos para ver en un minuto.</p>
-        <div class="card-video shorts" id="shorts" data-lista='[["HO2NlAXOhhM", "Novela «Al fondo hay sitio»"], ["pa_iHbu7pTw", "Comercial de Licorerías Unidas"], ["qMCjQIojfEM", "Licorerías Unidas 2024"], ["mjbcDkdfnGM", "Short · septiembre 2024"], ["X87_JVt7OEU", "Short · septiembre 2024"], ["YjynK0dA9rM", "Short · septiembre 2024"], ["6WcIyC8V4sk", "Short · septiembre 2024"], ["58mxn1btOsw", "Short · septiembre 2024"], ["cemQZQhzMoM", "Short · septiembre 2024"], ["Ax2wQ2CKW38", "Short · septiembre 2024"], ["KAxBnWQdLgA", "Short · septiembre 2024"], ["fKuVgVaAcbs", "Short · septiembre 2024"], ["jyy81XC44RM", "Short · septiembre 2024"], ["BiJwcurzOHE", "Short · julio 2024"]]'>
-          <button type="button" class="yt yt-short" data-yt="HO2NlAXOhhM" aria-label="Reproducir: Novela «Al fondo hay sitio»"><img src="https://i.ytimg.com/vi/HO2NlAXOhhM/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button>
+        <div class="card-video shorts" id="shorts" data-lista='[["fKuVgVaAcbs", "Short · septiembre 2024"], ["pa_iHbu7pTw", "Comercial de Licorerías Unidas"], ["qMCjQIojfEM", "Licorerías Unidas 2024"], ["mjbcDkdfnGM", "Short · septiembre 2024"], ["X87_JVt7OEU", "Short · septiembre 2024"], ["YjynK0dA9rM", "Short · septiembre 2024"], ["6WcIyC8V4sk", "Short · septiembre 2024"], ["58mxn1btOsw", "Short · septiembre 2024"], ["cemQZQhzMoM", "Short · septiembre 2024"], ["Ax2wQ2CKW38", "Short · septiembre 2024"], ["KAxBnWQdLgA", "Short · septiembre 2024"], ["jyy81XC44RM", "Short · septiembre 2024"], ["BiJwcurzOHE", "Canción «Señor mi Dios»"]]'>
+          <button type="button" class="yt yt-short" data-yt="fKuVgVaAcbs" aria-label="Reproducir: Short · septiembre 2024"><img src="https://i.ytimg.com/vi/fKuVgVaAcbs/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button>
           <div class="shorts-nav">
             <button type="button" class="shorts-btn" id="shortsPrev" aria-label="Short anterior">‹</button>
-            <span id="shortsN">1 / 14</span>
+            <span id="shortsN">1 / 13</span>
             <button type="button" class="shorts-btn" id="shortsNext" aria-label="Short siguiente">›</button>
           </div>
-          <p class="card-video-t"><span id="shortsT">▶ Novela «Al fondo hay sitio»</span> · <a id="shortsLink" href="https://www.youtube.com/shorts/HO2NlAXOhhM" target="_blank" rel="noopener">Ver en YouTube</a></p>
+          <p class="card-video-t"><span id="shortsT">▶ Short · septiembre 2024</span> · <a id="shortsLink" href="https://www.youtube.com/shorts/fKuVgVaAcbs" target="_blank" rel="noopener">Ver en YouTube</a></p>
         </div>
       </article>
       <article class="card reveal d2">
         <div class="icon">🎵</div>
         <h3>Videoclips</h3>
         <p>Actuación en videos musicales, aportando historia y presencia a cada canción.</p>
-        <div class="card-video"><button type="button" class="yt" data-yt="Ics0yNq55Vs" aria-label="Reproducir: Videoclip"><img src="https://i.ytimg.com/vi/Ics0yNq55Vs/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ Videoclip · <a href="https://www.youtube.com/watch?v=Ics0yNq55Vs" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
+        <div class="card-video" id="clips" data-lista='[["qWNbpEN0hhQ", "Saca la mano del enchufe"], ["7bb4Ix1ZFbk", "A Ella · Los Barraza"], ["Ics0yNq55Vs", "Videoclip"]]'>
+          <button type="button" class="yt" data-yt="qWNbpEN0hhQ" aria-label="Reproducir: Saca la mano del enchufe"><img src="https://i.ytimg.com/vi/qWNbpEN0hhQ/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button>
+          <div class="shorts-nav">
+            <button type="button" class="shorts-btn" id="clipsPrev" aria-label="Videoclip anterior">‹</button>
+            <span id="clipsN">1 / 3</span>
+            <button type="button" class="shorts-btn" id="clipsNext" aria-label="Videoclip siguiente">›</button>
+          </div>
+          <p class="card-video-t"><span id="clipsT">▶ Saca la mano del enchufe</span> · <a id="clipsLink" href="https://www.youtube.com/watch?v=qWNbpEN0hhQ" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        </div>
       </article>
       <article class="card reveal d3">
         <div class="icon">🎥</div>
@@ -1292,7 +1357,7 @@ footer{border-top-color:var(--line)}
   <g class="mc-brillos" fill="#fff"><path d="M120 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M8 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M230 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
 </svg>
       <p>¿Tienes un casting, una producción o un proyecto audiovisual?</p>
-      <a href="#reserva" class="btn btn-gold" data-pkg="Actuación">🎬 Contrátame como actor</a>
+      <a href="#reserva" class="btn btn-gold" data-pkg="Actuación">🎬 Solicitar servicio</a>
     </div>
   </div>
 </section>
@@ -1308,26 +1373,29 @@ footer{border-top-color:var(--line)}
     <div class="cards">
       <article class="card pkg pkg-plata reveal">
         <span class="tier">Música</span>
-        <h3>Cantante</h3>
+        <h3 class="gold-text">Cantante</h3>
         <p>Interpretación en vivo con voz, sentimiento y presencia escénica.</p>
         <ul><li>Presentaciones en vivo</li><li>Grabaciones de estudio</li><li>Repertorio propio y versiones</li></ul>
-        <a href="#videos" class="btn btn-ghost">▶ Escúchame</a>
+        <div class="card-video musica-video"><button type="button" class="yt" data-yt="8mNlnYcDXmM" aria-label="Reproducir: He vuelto por ti"><img src="https://i.ytimg.com/vi/8mNlnYcDXmM/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ «He vuelto por ti» · <a href="https://www.youtube.com/watch?v=8mNlnYcDXmM" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
+        <a href="#videos" class="btn btn-gold">▶ Escúchame</a>
       </article>
       <article class="card pkg pkg-oro featured reveal d1">
         <div class="ribbon">Autor</div>
         <span class="tier">Música</span>
-        <h3>Compositor</h3>
+        <h3 class="gold-text">Compositor</h3>
         <p>Canciones de mi autoría: letras y melodías que nacen de la vida real.</p>
         <ul><li>Canciones originales</li><li>Letras y melodías propias</li><li>Colaboraciones con artistas</li></ul>
+        <div class="card-video musica-video"><button type="button" class="yt" data-yt="BiJwcurzOHE" aria-label="Reproducir: Señor mi Dios"><img src="https://i.ytimg.com/vi/BiJwcurzOHE/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ «Señor mi Dios» · canción original · <a href="https://www.youtube.com/shorts/BiJwcurzOHE" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
         <a href="#reserva" class="btn btn-gold" data-pkg="Música">Hablemos de música</a>
       </article>
       <article class="card pkg pkg-gala reveal d2">
         <div class="telon" aria-hidden="true"><span class="cenefa"></span><span class="lazo l"></span><span class="lazo r"></span></div>
-        <span class="tier">Show en vivo</span>
-        <h3 class="gold-text">Gran Gala</h3>
-        <p>Un espectáculo musical exclusivo para galas, premiaciones y eventos de alto nivel.</p>
-        <ul><li>Show en vivo a la medida</li><li>Presentación de la gala</li><li>Banda o músicos invitados</li><li>Iluminación escénica</li></ul>
-        <a href="#reserva" class="btn btn-ghost" data-pkg="Gran Gala" data-tipo="Gala">Contratar para gala</a>
+        <span class="tier">En vivo</span>
+        <h3 class="gold-text">Presentación en TV en vivo</h3>
+        <p>Música en directo para programas de televisión, noticieros y transmisiones especiales.</p>
+        <ul><li>Shows en vivo para TV</li><li>Presentaciones con orquesta</li><li>Eventos y transmisiones especiales</li></ul>
+        <div class="card-video musica-video"><button type="button" class="yt" data-yt="mqrycrslwfY" data-start="93" aria-label="Reproducir: Orquesta Tokún en Noticiero Televen"><img src="https://i.ytimg.com/vi/mqrycrslwfY/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span></button><p class="card-video-t">▶ Orquesta Tokún · Noticiero Televen 2016 · <a href="https://www.youtube.com/watch?v=mqrycrslwfY&amp;t=93s" target="_blank" rel="noopener">Ver en YouTube</a></p></div>
+        <a href="#reserva" class="btn btn-gold" data-pkg="Presentación en TV" data-tipo="TV en vivo">Contratar presentación</a>
       </article>
     </div>
   </div>
@@ -1371,6 +1439,10 @@ footer{border-top-color:var(--line)}
                 <p class="indice-t">Índice</p>
                 <p><span>Laureles por emigrar</span><i></i><b>1</b></p>
                 <p><span>Aunque tú no me conozcas</span><i></i><b>3</b></p>
+                <p><span>La carga de un inmigrante</span><i></i><b>8</b></p>
+                <p><span>Resiliencia</span><i></i><b>16</b></p>
+                <p><span>Un amigo</span><i></i><b>18</b></p>
+                <p><span>Gritos de libertad</span><i></i><b>22</b></p>
                 <p class="pronto"><span>Próximos poemas</span><i></i><b>…</b></p>
               </div>
             </div>
@@ -1402,7 +1474,7 @@ footer{border-top-color:var(--line)}
             <span class="v">ni cuánto costó alcanzar tus merecidos laureles,</span>
             <span class="v">superando los bemoles, tratando de destacar.</span>
               </p>
-              <p class="autoria">Autor<br><strong>Carlos González</strong><br>Octubre de 2026</p>
+              <div class="firma"><p class="autoria">Autor<br><strong>Carlos González</strong><br>Octubre de 2026</p><img class="tintero" src="tintero.webp" alt="" aria-hidden="true" loading="lazy"></div>
               <span class="folio">2</span>
             </div>
           </div>
@@ -1483,13 +1555,369 @@ footer{border-top-color:var(--line)}
                 <span class="v">sabrías que te he querido</span>
                 <span class="v">aunque tú no me conozcas.</span>
               </p>
-              <p class="autoria">Autor<br><strong>Carlos González</strong><br>30 de diciembre de 2025</p>
+              <div class="firma"><p class="autoria">Autor<br><strong>Carlos González</strong><br>Diciembre de 2026</p><img class="tintero" src="tintero.webp" alt="" aria-hidden="true" loading="lazy"></div>
               <span class="folio">7</span>
             </div>
-            <div class="cara dorso pagina pag-pronto">
-              <span class="orn">✒</span>
-              <p>Aquí vivirá<br>el próximo poema…</p>
+            <div class="cara dorso pagina pag-estrofa">
+              <h4 class="poema-t">La carga de un inmigrante</h4>
+              <p class="num">I</p>
+              <p class="verso estrofa">
+                <span class="v">Cargo mi pena callada,</span>
+                <span class="v">en esta vieja maleta,</span>
+                <span class="v">donde el alma se me aprieta</span>
+                <span class="v">como herida mal cerrada,</span>
+                <span class="v">llevo la fe desgarrada,</span>
+                <span class="v">y una ilusión incompleta,</span>
+                <span class="v">que sangra, triste y secreta,</span>
+                <span class="v">bajo la noche cansada.</span>
+              </p>
               <span class="folio">8</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="num">II</p>
+              <p class="verso estrofa">
+                <span class="v">Guardo promesas perdidas,</span>
+                <span class="v">cartas sin rumbo ni dueño,</span>
+                <span class="v">retazos de un viejo sueño</span>
+                <span class="v">que no sanaron heridas,</span>
+                <span class="v">y en sus esquinas dormidas</span>
+                <span class="v">late mi profundo empeño,</span>
+                <span class="v">de revivir lo risueño</span>
+                <span class="v">entre memorias vencidas.</span>
+              </p>
+              <span class="folio">9</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <p class="num">III</p>
+              <p class="verso estrofa">
+                <span class="v">Cruje el silencio en mi pecho,</span>
+                <span class="v">como madera quebrada,</span>
+                <span class="v">mi voz se quiebra atrapada</span>
+                <span class="v">en un suspiro deshecho,</span>
+                <span class="v">todo el amor que hubo hecho</span>
+                <span class="v">hoy es ceniza apagada,</span>
+                <span class="v">y en la esperanza callada</span>
+                <span class="v">ya no hay refugio ni techo.</span>
+              </p>
+              <span class="folio">10</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="num">IV</p>
+              <p class="verso estrofa">
+                <span class="v">Tiembla mi paso en la bruma,</span>
+                <span class="v">de este dolor que no cesa,</span>
+                <span class="v">pesa la amarga certeza</span>
+                <span class="v">del vacío que me abruma,</span>
+                <span class="v">y como densa la espuma</span>
+                <span class="v">rompe la frágil promesa,</span>
+                <span class="v">mientras la duda atraviesa</span>
+                <span class="v">mi fe que lenta se esfuma.</span>
+              </p>
+              <span class="folio">11</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <p class="num">V</p>
+              <p class="verso estrofa">
+                <span class="v">Llevo nostalgias ardientes,</span>
+                <span class="v">y en cada pliegue un lamento,</span>
+                <span class="v">que va creciendo por dentro</span>
+                <span class="v">como relámpagos lentos,</span>
+                <span class="v">son los recuerdos ausentes</span>
+                <span class="v">un cruel y oscuro tormento,</span>
+                <span class="v">que roba al alma su aliento</span>
+                <span class="v">y hiela sueños presentes.</span>
+              </p>
+              <span class="folio">12</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="num">VI</p>
+              <p class="verso estrofa">
+                <span class="v">La angustia grita en silencio,</span>
+                <span class="v">rompe mi frágil cordura,</span>
+                <span class="v">y en su infinita amargura</span>
+                <span class="v">pierdo hasta el propio equilibrio,</span>
+                <span class="v">todo se vuelve un suplicio,</span>
+                <span class="v">toda la luz se clausura,</span>
+                <span class="v">y en esta honda locura</span>
+                <span class="v">solo hay dolor sin resquicio.</span>
+              </p>
+              <span class="folio">13</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <p class="num">VII</p>
+              <p class="verso estrofa">
+                <span class="v">Camino sin dirección,</span>
+                <span class="v">con este peso en el alma,</span>
+                <span class="v">sin encontrar ya la calma</span>
+                <span class="v">ni consuelo en la razón,</span>
+                <span class="v">late una cruel sensación</span>
+                <span class="v">que en cada paso desarma,</span>
+                <span class="v">como una eterna alarma</span>
+                <span class="v">que hiere el corazón.</span>
+              </p>
+              <span class="folio">14</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="num">VIII</p>
+              <p class="verso estrofa">
+                <span class="v">Y así prosigo cargando,</span>
+                <span class="v">mi maleta de ilusiones,</span>
+                <span class="v">de temores y pasiones</span>
+                <span class="v">que el tiempo fue marchitando,</span>
+                <span class="v">y aunque me siga ahogando</span>
+                <span class="v">entre rotas emociones,</span>
+                <span class="v">guardo aún diez mil razones</span>
+                <span class="v">para seguir caminando.</span>
+              </p>
+              <div class="firma"><p class="autoria">Autor<br><strong>Carlos W. González</strong><br>Mayo de 2026</p><img class="tintero" src="tintero.webp" alt="" aria-hidden="true" loading="lazy"></div>
+              <span class="folio">15</span>
+            </div>
+            <div class="cara dorso pagina">
+              <h4 class="poema-t">Resiliencia</h4>
+              <p class="verso">
+            <span class="v">Después de tanto querer olvidarte,</span>
+            <span class="v">logré recordarte sin tanto dolor.</span>
+            <span class="v">Me di cuenta tarde, después de nombrarte,</span>
+            <span class="v">sin negar que aún anhelo tu amor.</span>
+            <span class="v">Evito pensar en lo que vivimos</span>
+            <span class="v">para no amargar mi cruda existencia,</span>
+            <span class="v">pues recordar duele y me hace revivir</span>
+            <span class="v">momentos de angustia y mucho sufrir.</span>
+            <span class="v">Antes te buscaba queriendo volver,</span>
+            <span class="v">pero he superado esas ansias locas,</span>
+              </p>
+              <span class="folio">16</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina">
+              <p class="verso">
+            <span class="v">y aunque no te niego que aún me provocas,</span>
+            <span class="v">sería un imbécil si vuelvo a caer.</span>
+            <span class="v">Evito en las calles cruzarme contigo</span>
+            <span class="v">y pasar por sitios que traen tu recuerdo;</span>
+            <span class="v">me duele saber que en ti aposté todo</span>
+            <span class="v">mientras tú en mi contra ganabas el juego.</span>
+            <span class="v">Entiendo que ahora yo también gané,</span>
+            <span class="v">pues me hizo más fuerte la amarga experiencia.</span>
+            <span class="v">Aquí estoy de nuevo, con ganas, con fe,</span>
+            <span class="v">apostando de nuevo, pero con prudencia.</span>
+              </p>
+              <div class="firma"><p class="autoria">Autor<br><strong>Carlos Wilmer González</strong><br>Agosto de 2023</p><img class="tintero" src="tintero.webp" alt="" aria-hidden="true" loading="lazy"></div>
+              <span class="folio">17</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <h4 class="poema-t">Un amigo</h4>
+              <p class="verso estrofa">
+            <span class="v">Un amigo es ese abrazo</span>
+            <span class="v">en momentos de alegría,</span>
+            <span class="v">pañuelo en las noches tristes,</span>
+            <span class="v">letargadas y sombrías;</span>
+            <span class="v">es ese apoyo o muleta</span>
+            <span class="v">donde reposan las culpas</span>
+            <span class="v">y el depósito de angustias</span>
+            <span class="v">que con ansiedad se oculta.</span>
+              </p>
+              <span class="folio">18</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="verso estrofa">
+            <span class="v">Es la energía y el empuje</span>
+            <span class="v">que anima mis emociones,</span>
+            <span class="v">y luz que aclara las dudas</span>
+            <span class="v">en luchas e indecisiones.</span>
+            <span class="v">Un amigo es una joya</span>
+            <span class="v">guardada en sutil estuche,</span>
+            <span class="v">que sabe leer tu angustia</span>
+            <span class="v">aunque de ti no la escuche.</span>
+              </p>
+              <span class="folio">19</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <p class="verso estrofa">
+            <span class="v">Es ese que se contenta</span>
+            <span class="v">cuando el éxito te llega,</span>
+            <span class="v">y te llena de energía</span>
+            <span class="v">con el abrazo que entrega.</span>
+            <span class="v">Es la primera persona</span>
+            <span class="v">que llamas cuando estás triste,</span>
+            <span class="v">pero también la primera</span>
+            <span class="v">para decir lo que hiciste.</span>
+              </p>
+              <span class="folio">20</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="verso estrofa">
+            <span class="v">Es cómplice y compañero</span>
+            <span class="v">de alocadas aventuras,</span>
+            <span class="v">y el artífice perfecto</span>
+            <span class="v">de programadas locuras;</span>
+            <span class="v">y cuando llega el momento</span>
+            <span class="v">de despedirse, no hay prisa,</span>
+            <span class="v">porque son más importantes</span>
+            <span class="v">nuestras lágrimas y risas.</span>
+              </p>
+              <div class="firma"><p class="autoria">Autor<br><strong>Carlos González</strong><br>Septiembre de 2025</p><img class="tintero" src="tintero.webp" alt="" aria-hidden="true" loading="lazy"></div>
+              <span class="folio">21</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <h4 class="poema-t">Gritos de libertad</h4>
+              <p class="num">I</p>
+              <p class="verso estrofa">
+                <span class="v">Entre fuertes explosiones</span>
+                <span class="v">y una tensa oscuridad,</span>
+                <span class="v">despertaron corazones</span>
+                <span class="v">sedientos de libertad.</span>
+                <span class="v">Tronaron las convicciones</span>
+                <span class="v">como un himno en la ciudad,</span>
+                <span class="v">y se alzaron las naciones</span>
+                <span class="v">con memoria y dignidad.</span>
+              </p>
+              <span class="folio">22</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="num">II</p>
+              <p class="verso estrofa">
+                <span class="v">Veintisiete largos años</span>
+                <span class="v">de mandato y sumisión,</span>
+                <span class="v">donde el miedo hizo sus daños</span>
+                <span class="v">bajo falsa redención.</span>
+                <span class="v">Se pintaron los engaños</span>
+                <span class="v">como santa revolución,</span>
+                <span class="v">pero el hambre con enojo</span>
+                <span class="v">enfrentó a la imposición.</span>
+              </p>
+              <span class="folio">23</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <p class="num">III</p>
+              <p class="verso estrofa">
+                <span class="v">Chávez fue voz encendida</span>
+                <span class="v">de un caudillo seductor,</span>
+                <span class="v">prometió salvar la vida</span>
+                <span class="v">y sembró control y ardor.</span>
+                <span class="v">Luego el mando sin medida</span>
+                <span class="v">fue heredado sin pudor,</span>
+                <span class="v">y Maduro alzó la herida</span>
+                <span class="v">con abuso y con terror.</span>
+              </p>
+              <span class="folio">24</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="num">IV</p>
+              <p class="verso estrofa">
+                <span class="v">La patria pedía en silencio</span>
+                <span class="v">pan, justicia, educación,</span>
+                <span class="v">mientras el poder inmenso</span>
+                <span class="v">negoció su corrupción.</span>
+                <span class="v">Mas el pueblo, firme y tenso,</span>
+                <span class="v">se cansó de humillación,</span>
+                <span class="v">y rompió con paso inmenso</span>
+                <span class="v">la mordaza y la prisión.</span>
+              </p>
+              <span class="folio">25</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <p class="num">V</p>
+              <p class="verso estrofa">
+                <span class="v">No fue un golpe ni traición,</span>
+                <span class="v">fue un clamor hecho canción,</span>
+                <span class="v">fue la calle en rebelión</span>
+                <span class="v">entonando su razón.</span>
+                <span class="v">Sin fusil ni rendición,</span>
+                <span class="v">sin caudillo ni patrón,</span>
+                <span class="v">derrocó la opresión</span>
+                <span class="v">la conciencia en unión.</span>
+              </p>
+              <span class="folio">26</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="num">VI</p>
+              <p class="verso estrofa">
+                <span class="v">Tembló el trono del tirano</span>
+                <span class="v">ante el canto popular,</span>
+                <span class="v">no hubo decreto humano</span>
+                <span class="v">que lo pudiera salvar.</span>
+                <span class="v">El poder quedó profano</span>
+                <span class="v">frente al pueblo al despertar,</span>
+                <span class="v">y cayó de mano en mano</span>
+                <span class="v">la mentira del mandar.</span>
+              </p>
+              <span class="folio">27</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <p class="num">VII</p>
+              <p class="verso estrofa">
+                <span class="v">Que se cante esta victoria</span>
+                <span class="v">con tambor, con razón,</span>
+                <span class="v">que se escriba en la memoria</span>
+                <span class="v">como un pacto y lección.</span>
+                <span class="v">Nunca más falsa retórica</span>
+                <span class="v">ni mesías en función,</span>
+                <span class="v">la nación forja su historia</span>
+                <span class="v">con justicia y decisión.</span>
+              </p>
+              <span class="folio">28</span>
+            </div>
+          </div>
+
+          <div class="hoja">
+            <div class="cara frente pagina pag-estrofa">
+              <p class="num">VIII</p>
+              <p class="verso estrofa">
+                <span class="v">Hoy Venezuela corrige</span>
+                <span class="v">su destino y su verdad,</span>
+                <span class="v">ya no implora, ya no aguanta,</span>
+                <span class="v">grita por su libertad.</span>
+                <span class="v">Este grito se agiganta</span>
+                <span class="v">y ya nadie lo callará.</span>
+                <span class="v">Cuando un pueblo abre los ojos</span>
+                <span class="v">no se vuelve a doblegar.</span>
+              </p>
+              <span class="folio">29</span>
+            </div>
+            <div class="cara dorso pagina pag-estrofa">
+              <p class="num">IX</p>
+              <p class="verso estrofa">
+                <span class="v">3 de enero será fecha</span>
+                <span class="v">de grata recordación,</span>
+                <span class="v">porque se gritó con brío</span>
+                <span class="v">que se muera la opresión.</span>
+                <span class="v">Que se escuche en todo el mundo,</span>
+                <span class="v">que retumben las fronteras,</span>
+                <span class="v">que se muera el socialismo</span>
+                <span class="v">y que viva Venezuela.</span>
+              </p>
+              <div class="firma"><p class="autoria">Autor<br><strong>Carlos González</strong><br>10 de enero de 2026<br>Virginia, Estados Unidos</p><img class="tintero" src="tintero.webp" alt="" aria-hidden="true" loading="lazy"></div>
+              <span class="folio">30</span>
             </div>
           </div>
 
@@ -1497,7 +1925,7 @@ footer{border-top-color:var(--line)}
             <div class="cara frente pagina pag-pronto">
               <span class="orn">❦</span>
               <p>Gracias por leer<br>con el alma.</p>
-              <span class="folio">9</span>
+              <span class="folio">31</span>
             </div>
             <div class="cara dorso contraportada">
               <div class="portada-in">
@@ -1529,9 +1957,13 @@ footer{border-top-color:var(--line)}
       <p>Cada reconocimiento es un agradecimiento al público y a quienes han confiado en mi trabajo.</p>
     </div>
     <div class="premios-grid">
-      <article class="premio reveal"><div class="trofeo">🏆</div><span class="anio">Año</span><h3>Nombre del reconocimiento</h3><p>Institución o evento que lo otorgó</p></article>
-      <article class="premio reveal d1"><div class="trofeo">🎖️</div><span class="anio">Año</span><h3>Nombre del reconocimiento</h3><p>Institución o evento que lo otorgó</p></article>
-      <article class="premio reveal d2"><div class="trofeo">⭐</div><span class="anio">Año</span><h3>Nombre del reconocimiento</h3><p>Institución o evento que lo otorgó</p></article>
+      <article class="premio reveal"><a class="premio-img" href="certificados/poesia-loudoun-2026.webp" target="_blank" rel="noopener" aria-label="Ver certificado: Certificado del Concurso de Poesía 2026 de Loudoun County Public Library"><img src="certificados/poesia-loudoun-2026.webp" alt="Certificado del Concurso de Poesía 2026 de Loudoun County Public Library" loading="lazy"></a><span class="anio">2026</span><h3>Concurso de Poesía 2026</h3><p>Loudoun County Public Library · Virginia, EE. UU. Categoría verso libre con el poema «The Immigrant's Burden» (<em>La carga de un inmigrante</em>).</p></article>
+      <article class="premio reveal d1"><a class="premio-img" href="certificados/cacique-de-oro-2016.webp" target="_blank" rel="noopener" aria-label="Ver certificado: Placa Cacique de Oro Internacional 2016"><img src="certificados/cacique-de-oro-2016.webp" alt="Placa Cacique de Oro Internacional 2016" loading="lazy"></a><span class="anio">2016</span><h3>Cacique de Oro Internacional</h3><p>Cantante y Productor Artístico Destacado del Año en su estilo. Caracas, Venezuela.</p></article>
+      <article class="premio reveal d2"><a class="premio-img" href="certificados/guariqueno-de-oro-2015.webp" target="_blank" rel="noopener" aria-label="Ver certificado: Placa El Guariqueño de Oro 2015"><img src="certificados/guariqueno-de-oro-2015.webp" alt="Placa El Guariqueño de Oro 2015" loading="lazy"></a><span class="anio">2015</span><h3>El Guariqueño de Oro</h3><p>Productor de Eventos del Año, III edición. Valencia, Venezuela.</p></article>
+      <article class="premio reveal"><a class="premio-img" href="certificados/venezuela-latin-awards-2015.webp" target="_blank" rel="noopener" aria-label="Ver certificado: Placa Venezuela Latin Awards 2015"><img src="certificados/venezuela-latin-awards-2015.webp" alt="Placa Venezuela Latin Awards 2015" loading="lazy"></a><span class="anio">2015</span><h3>Venezuela Latin Awards</h3><p>Productor Artístico de Gran Proyección en Venezuela. Barinas, Venezuela.</p></article>
+      <article class="premio reveal d1"><a class="premio-img" href="certificados/laurel-venezuela-2015.webp" target="_blank" rel="noopener" aria-label="Ver certificado: Placa Laurel de Venezuela, Mención Oro, Productor de Eventos Impacto del Año"><img src="certificados/laurel-venezuela-2015.webp" alt="Placa Laurel de Venezuela, Mención Oro, Productor de Eventos Impacto del Año" loading="lazy"></a><span class="anio">2015</span><h3>Laurel de Venezuela · Mención Oro</h3><p>Productor de Eventos Impacto del Año. Maracay, Venezuela.</p></article>
+      <article class="premio reveal d2"><a class="premio-img" href="certificados/gaitazo-filarmonico-2013.webp" target="_blank" rel="noopener" aria-label="Ver certificado: Placa de agradecimiento del Ministerio para la Cultura por el Gaitazo Filarmónico 2013"><img src="certificados/gaitazo-filarmonico-2013.webp" alt="Placa de agradecimiento del Ministerio para la Cultura por el Gaitazo Filarmónico 2013" loading="lazy"></a><span class="anio">2013</span><h3>Gaitazo Filarmónico</h3><p>Reconocimiento del Ministerio para la Cultura y el CENVES por su participación con la Orquesta Filarmónica Nacional en el Teatro Teresa Carreño, Caracas.</p></article>
+      <article class="premio reveal"><a class="premio-img" href="certificados/unes-2012.webp" target="_blank" rel="noopener" aria-label="Ver certificado: Certificado del 2.º Seminario de la Universidad Nacional Experimental de la Seguridad"><img src="certificados/unes-2012.webp" alt="Certificado del 2.º Seminario de la Universidad Nacional Experimental de la Seguridad" loading="lazy"></a><span class="anio">2012</span><h3>2.º Seminario de Enfoque Pedagógico Socio-Crítico</h3><p>Universidad Nacional Experimental de la Seguridad (UNES) · Caracas, 48 horas académicas.</p></article>
     </div>
   </div>
 </section>
@@ -1568,7 +2000,7 @@ footer{border-top-color:var(--line)}
     <div class="video-thumbs">
       <div class="thumb active reveal" data-src="videos/gaitas-navidad.mp4" data-poster="videos/gaitas-navidad.jpg"><div class="play"><span>▶</span></div><div class="label">🎄 Gaitas Navideñas</div></div>
       <div class="thumb reveal" data-yt="ZWklfxmIBog"><div class="play"><span>▶</span></div><div class="label">📺 Comercial · Clínica Internacional</div></div>
-      <div class="thumb reveal d1" data-yt="wwBrnW-AJNI"><div class="play"><span>▶</span></div><div class="label">🎭 Novela · Al fondo hay sitio</div></div>
+      <div class="thumb reveal d1" data-yt="HO2NlAXOhhM"><div class="play"><span>▶</span></div><div class="label">🎭 Novela · Al fondo hay sitio</div></div>
       <div class="thumb reveal d2" data-yt="Ics0yNq55Vs"><div class="play"><span>▶</span></div><div class="label">🎵 Videoclip</div></div>
       <div class="thumb reveal d3" data-src="videos/cortometraje.mp4" data-poster="videos/cortometraje.jpg"><div class="play"><span>▶</span></div><div class="label">🎥 Cortometraje</div></div>
     </div>
@@ -1597,7 +2029,7 @@ footer{border-top-color:var(--line)}
     <div class="booking-info">
       <span class="eyebrow reveal">Contrataciones</span>
       <h2 class="reveal d1">Trabajemos <span class="gold-text">juntos</span></h2>
-      <p class="reveal d1">Comerciales, novelas, series, videoclips, cortometrajes, música o una Gran Gala: déjame tus datos y te contactaré personalmente.</p>
+      <p class="reveal d1">Comerciales, novelas, series, videoclips, cortometrajes, música o una presentación en TV en vivo: déjame tus datos y te contactaré personalmente.</p>
       <span class="avail reveal d2"><i></i> Disponible para nuevos proyectos</span>
       <ol class="steps reveal d2">
         <li><div><strong>Cuéntame del proyecto</strong><span>Completa el formulario en menos de un minuto.</span></div></li>
@@ -1605,6 +2037,47 @@ footer{border-top-color:var(--line)}
         <li><div><strong>Acordamos los detalles</strong><span>Fechas, personaje, repertorio o guion.</span></div></li>
         <li><div><strong>¡Acción!</strong><span>A dar lo mejor en cámara o en el escenario.</span></div></li>
       </ol>
+      <div class="rodaje reveal d3" aria-hidden="true">
+        <svg class="rj-foco" viewBox="0 0 120 150"><defs><linearGradient id="gFoco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e2bc4f"/><stop offset=".7" stop-color="#b08a1e"/><stop offset="1" stop-color="#6e540d"/></linearGradient></defs>
+          <defs><linearGradient id="gHaz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5d77a" stop-opacity=".55"/><stop offset="1" stop-color="#f5d77a" stop-opacity="0"/></linearGradient></defs>
+          <g class="rj-cabeza">
+            <polygon class="rj-haz" points="58,30 120,0 120,78" fill="url(#gHaz)"/>
+            <rect x="26" y="22" width="34" height="24" rx="5" fill="url(#gFoco)"/>
+            <rect x="57" y="20" width="6" height="28" rx="2" fill="url(#gFoco)"/>
+            <path d="M30 22v-6M38 22v-6M46 22v-6" stroke="url(#gFoco)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <path d="M43 46v36M43 82L22 146M43 82l21 64M43 82v64" stroke="url(#gFoco)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <svg class="rj-claqueta" viewBox="0 0 110 100"><defs><linearGradient id="gClaq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e2bc4f"/><stop offset=".7" stop-color="#b08a1e"/><stop offset="1" stop-color="#6e540d"/></linearGradient></defs>
+          <g class="rj-brazo">
+            <rect x="8" y="22" width="94" height="14" rx="2" fill="url(#gClaq)"/>
+            <path d="M20 22l10 14M40 22l10 14M60 22l10 14M80 22l10 14" stroke="#0b0b0b" stroke-width="6"/>
+          </g>
+          <rect x="8" y="40" width="94" height="14" rx="2" fill="url(#gClaq)"/>
+          <path d="M20 40l10 14M40 40l10 14M60 40l10 14M80 40l10 14" stroke="#0b0b0b" stroke-width="6"/>
+          <rect x="8" y="56" width="94" height="40" rx="3" fill="url(#gClaq)"/>
+          <path d="M16 68h78M16 80h78M55 60v32" stroke="#0b0b0b" stroke-width="1.6" opacity=".7"/>
+          <text x="18" y="66" font-family="Cinzel Decorative,serif" font-size="6.5" fill="#0b0b0b">ESCENA</text>
+          <text x="60" y="66" font-family="Cinzel Decorative,serif" font-size="6.5" fill="#0b0b0b">TOMA</text>
+          <text x="22" y="77" font-family="Playfair Display,serif" font-weight="700" font-size="9" fill="#0b0b0b">1</text>
+          <text x="66" y="77" font-family="Playfair Display,serif" font-weight="700" font-size="9" fill="#0b0b0b">1</text>
+        </svg>
+        <div class="rj-rollo">
+          <svg class="rj-reel" viewBox="0 0 100 100"><defs><linearGradient id="gReel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e2bc4f"/><stop offset=".7" stop-color="#b08a1e"/><stop offset="1" stop-color="#6e540d"/></linearGradient></defs>
+            <circle cx="50" cy="50" r="46" fill="url(#gReel)"/>
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#0b0b0b" stroke-width="1.5" opacity=".35"/>
+            <g fill="#0b0b0b"><circle cx="50" cy="24" r="11"/><circle cx="72.5" cy="37" r="11"/><circle cx="72.5" cy="63" r="11"/><circle cx="50" cy="76" r="11"/><circle cx="27.5" cy="63" r="11"/><circle cx="27.5" cy="37" r="11"/><circle cx="50" cy="50" r="5"/></g>
+          </svg>
+          <span class="rj-cinta"></span>
+        </div>
+        <svg class="rj-silla" viewBox="0 0 100 120"><defs><linearGradient id="gSilla" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#e2bc4f"/><stop offset=".7" stop-color="#b08a1e"/><stop offset="1" stop-color="#6e540d"/></linearGradient></defs>
+          <rect x="14" y="8" width="72" height="26" rx="3" fill="url(#gSilla)"/>
+          <text x="50" y="26" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="11" font-weight="700" fill="#0b0b0b">DIRECTOR</text>
+          <path d="M18 8v58M82 8v58" stroke="url(#gSilla)" stroke-width="4" stroke-linecap="round"/>
+          <rect x="12" y="58" width="76" height="10" rx="2" fill="url(#gSilla)"/>
+          <path d="M20 68l60 48M80 68l-60 48M14 116h20M66 116h20" stroke="url(#gSilla)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
     </div>
 
     <form class="book reveal d1" id="bookForm" novalidate>
@@ -1622,7 +2095,7 @@ footer{border-top-color:var(--line)}
           <label><input type="radio" name="tipo" value="Novela / serie"><span>Novela / serie</span></label>
           <label><input type="radio" name="tipo" value="Videoclip"><span>Videoclip</span></label>
           <label><input type="radio" name="tipo" value="Cortometraje"><span>Cortometraje</span></label>
-          <label><input type="radio" name="tipo" value="Gala"><span>Gran Gala</span></label>
+          <label><input type="radio" name="tipo" value="TV en vivo"><span>Presentación en TV</span></label>
           <label><input type="radio" name="tipo" value="Música"><span>Música</span></label>
           <label><input type="radio" name="tipo" value="Otro"><span>Otro</span></label>
         </div>
@@ -1639,7 +2112,7 @@ footer{border-top-color:var(--line)}
         <label for="f-pkg">Área de interés</label>
         <select id="f-pkg" name="experiencia">
           <option value="">Aún no lo sé</option>
-          <option>Actuación</option><option>Música</option><option>Gran Gala</option><option>Poemas</option>
+          <option>Actuación</option><option>Música</option><option>Presentación en TV</option><option>Poemas</option>
         </select>
       </div>
       <div class="field"><label for="f-msg">Cuéntame del proyecto</label><textarea id="f-msg" name="mensaje" rows="4" placeholder="Personaje, fechas de rodaje, tipo de gala, canción…"></textarea></div>
@@ -1670,11 +2143,11 @@ footer{border-top-color:var(--line)}
       <p>Escríbeme por el canal que prefieras. ¡Siempre feliz de saludarte!</p>
     </div>
     <div class="contact-grid">
-      <a class="contact-card reveal" id="c-wa" href="#" target="_blank" rel="noopener"><div class="icon">💬</div><div><small>WhatsApp</small><strong id="c-wa-txt">+00 000 000 0000</strong></div></a>
-      <a class="contact-card reveal d1" id="c-mail" href="#"><div class="icon">✉</div><div><small>Correo</small><strong id="c-mail-txt">contacto@tunombre.com</strong></div></a>
+      <a class="contact-card reveal" id="c-wa" href="#" target="_blank" rel="noopener"><div class="icon">💬</div><div><small>WhatsApp</small><strong id="c-wa-txt">+1 (703) 595-0876</strong></div></a>
+      <a class="contact-card reveal d1" id="c-mail" href="#"><div class="icon">✉</div><div><small>Correo</small><strong id="c-mail-txt">carlostalentotvusa@gmail.com</strong></div></a>
       <a class="contact-card reveal d2" href="https://www.instagram.com/carlostalentotv/" target="_blank" rel="noopener"><div class="icon">📷</div><div><small>Instagram</small><strong>@carlostalentotv</strong></div></a>
       <!-- YouTube: si tienes el enlace exacto de cada canal (youtube.com/@...), reemplázalo en href -->
-      <a class="contact-card reveal d3" href="https://www.youtube.com/channel/UCYqLu6PQmXSxMJ7EaUKD4cA" target="_blank" rel="noopener"><div class="icon">▶</div><div><small>YouTube</small><strong>Carlos González</strong></div></a>
+      <a class="contact-card reveal d3" href="https://www.youtube.com/@Talentotvusa1967" target="_blank" rel="noopener"><div class="icon">▶</div><div><small>YouTube</small><strong>@Talentotvusa1967</strong></div></a>
       <a class="contact-card reveal d3" href="https://www.youtube.com/results?search_query=carlos+wilmer+gonzalez" target="_blank" rel="noopener"><div class="icon">▶</div><div><small>YouTube</small><strong>Carlos González · canal 2</strong></div></a>
     </div>
   </div>
@@ -1698,9 +2171,9 @@ footer{border-top-color:var(--line)}
    CONFIGURA AQUÍ TUS DATOS DE CONTACTO
    ========================================================= */
 const CONFIG = {
-  whatsapp: "10000000000",              // solo números, con código de país (ej. 573001234567)
-  whatsappVisible: "+00 000 000 0000",
-  email: "contacto@tunombre.com",
+  whatsapp: "17035950876",              // solo números, con código de país (ej. 573001234567)
+  whatsappVisible: "+1 (703) 595-0876",
+  email: "carlostalentotvusa@gmail.com",
   rotatingWords: ["actuar","producir","cantar","componer","escribir","emocionar"]
 };
 
@@ -1982,7 +2455,7 @@ document.getElementById("again").addEventListener("click", () => {
 // ===== Videos de YouTube en Actuación (se cargan al tocar) =====
 (function(){
   function reproducir(btn, id){
-    btn.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video de Carlos González" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    btn.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${btn.dataset.start ? "&start=" + btn.dataset.start : ""}" title="Video de Carlos González" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     btn.style.cursor = "default";
   }
   document.querySelectorAll("button.yt").forEach(b => b.addEventListener("click", () => {
@@ -1998,25 +2471,43 @@ document.getElementById("again").addEventListener("click", () => {
   }));
 })();
 
-// ===== Shorts de YouTube =====
-(function(){
-  const caja = document.getElementById("shorts");
+// ===== Carruseles de YouTube (Shorts y Videoclips) =====
+function carrusel(id, selBtn, urlBase){
+  const caja = document.getElementById(id);
   if (!caja) return;
-  const lista = JSON.parse(caja.dataset.lista), btn = caja.querySelector(".yt-short");
-  const n = document.getElementById("shortsN"), t = document.getElementById("shortsT"), a = document.getElementById("shortsLink");
+  const lista = JSON.parse(caja.dataset.lista), btn = caja.querySelector(selBtn);
+  const n = document.getElementById(id + "N"), t = document.getElementById(id + "T"), a = document.getElementById(id + "Link");
   let i = 0;
   function mostrar(){
-    const [id, titulo] = lista[i];
-    btn.dataset.yt = id;
+    const [vid, titulo] = lista[i];
+    btn.dataset.yt = vid;
     btn.setAttribute("aria-label", "Reproducir: " + titulo);
     btn.style.cursor = "pointer";
-    btn.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span>`;
+    btn.innerHTML = `<img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true">▶</span>`;
     n.textContent = `${i + 1} / ${lista.length}`;
     t.textContent = "▶ " + titulo;
-    a.href = "https://www.youtube.com/shorts/" + id;
+    a.href = urlBase + vid;
   }
-  document.getElementById("shortsNext").addEventListener("click", () => { i = (i + 1) % lista.length; mostrar(); });
-  document.getElementById("shortsPrev").addEventListener("click", () => { i = (i - 1 + lista.length) % lista.length; mostrar(); });
+  document.getElementById(id + "Next").addEventListener("click", () => { i = (i + 1) % lista.length; mostrar(); });
+  document.getElementById(id + "Prev").addEventListener("click", () => { i = (i - 1 + lista.length) % lista.length; mostrar(); });
+}
+carrusel("shorts", ".yt-short", "https://www.youtube.com/shorts/");
+carrusel("clips", ".yt", "https://www.youtube.com/watch?v=");
+
+// ===== Certificados enmarcados en 3D: se inclinan siguiendo el mouse =====
+(function(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(hover: hover)").matches) return;
+  document.querySelectorAll(".premio").forEach(card => {
+    const m = card.querySelector(".premio-img"); if (!m) return;
+    card.addEventListener("mousemove", e => {
+      const r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      m.style.setProperty("--ry", ((x - .5) * 22).toFixed(1) + "deg");
+      m.style.setProperty("--rx", ((.5 - y) * 16).toFixed(1) + "deg");
+      m.style.setProperty("--gx", (x * 100).toFixed(0) + "%");
+      m.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
+    });
+    card.addEventListener("mouseleave", () => ["--rx","--ry","--gx","--gy"].forEach(v => m.style.removeProperty(v)));
+  });
 })();
 </script>
 </body>
