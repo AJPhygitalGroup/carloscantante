@@ -920,7 +920,7 @@ footer p{color:var(--muted);font-size:.85rem}
   .badge{right:0}
   .pkg.featured{transform:none}.pkg.featured:hover{transform:translateY(-8px)}
 }
-@media (max-width:1040px){
+@media (max-width:1220px){
   .burger{display:block}
   .nav .btn{display:none}
   .nav-links{
@@ -1017,6 +1017,21 @@ footer{border-top-color:var(--line)}
 :root[data-theme="light"] .pkg .btn-gold{color:#fff!important}
 :root[data-theme="light"] .beige .pkg-gala{--grad-gold:linear-gradient(135deg,#6e540d 0%,#b08a1e 35%,#8a6a12 55%,#c9a13a 75%,#6e540d 100%)}
 .ribbon{background:#000;color:#f5d77a;border-block:1px solid #d4af37}
+
+/* ---------- BOTÓN DE IDIOMA ES / EN ---------- */
+.lang-toggle{display:inline-flex;align-items:center;gap:2px;height:36px;padding:3px;border-radius:999px;border:1.5px solid var(--gold);
+  background:rgba(255,255,255,.04);cursor:pointer;font:600 .74rem/1 'Montserrat',sans-serif;letter-spacing:.06em;flex:none}
+.lang-toggle span{display:grid;place-items:center;height:100%;padding:0 .5rem;border-radius:999px;color:var(--silver-2);transition:background .25s,color .25s}
+html:not([lang="en"]) .lang-toggle [data-l="es"],html[lang="en"] .lang-toggle [data-l="en"]{background:var(--grad-gold);color:#1a1200}
+.lang-toggle:hover{border-color:var(--gold-2)}
+.lang-toggle:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.libro-nota{margin-top:.7rem;text-align:center;font-size:.8rem;font-style:italic;color:var(--muted)}
+html:not([lang="en"]) .libro-nota{display:none}
+/* el menú necesita más ancho con el botón de idioma */
+.nav .container{width:min(1320px,100% - 32px)}
+@media (min-width:1221px) and (max-width:1560px){.nav-links{gap:1.15rem;font-size:.8rem;letter-spacing:.07em}}
+@media (max-width:480px){.nav .container{gap:.5rem}.nav .logo{font-size:clamp(.88rem,4.5vw,1.2rem)}
+  .nav-right{gap:.35rem!important}.lang-toggle{height:32px;font-size:.68rem}.lang-toggle span{padding:0 .38rem}.nav .theme-toggle{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -1036,6 +1051,7 @@ footer{border-top-color:var(--line)}
     </ul>
     <div class="nav-right">
     <a href="#reserva" class="btn btn-gold">Contratar</a>
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to English"><span data-l="es">ES</span><span data-l="en">EN</span></button>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo claro" title="Modo claro / oscuro">☀</button>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -1943,6 +1959,7 @@ footer{border-top-color:var(--line)}
         <span id="libroEstado">Portada · toca el libro para abrirlo</span>
         <button type="button" class="libro-btn" id="libroNext" aria-label="Página siguiente">›</button>
       </div>
+      <p class="libro-nota" lang="en">The poems are shown in their original language, Spanish.</p>
     </div>
     </div>
   </div>
@@ -2112,7 +2129,7 @@ footer{border-top-color:var(--line)}
         <label for="f-pkg">Área de interés</label>
         <select id="f-pkg" name="experiencia">
           <option value="">Aún no lo sé</option>
-          <option>Actuación</option><option>Música</option><option>Presentación en TV</option><option>Poemas</option>
+          <option value="Actuación">Actuación</option><option value="Música">Música</option><option value="Presentación en TV">Presentación en TV</option><option value="Poemas">Poemas</option>
         </select>
       </div>
       <div class="field"><label for="f-msg">Cuéntame del proyecto</label><textarea id="f-msg" name="mensaje" rows="4" placeholder="Personaje, fechas de rodaje, tipo de gala, canción…"></textarea></div>
@@ -2179,9 +2196,14 @@ const CONFIG = {
 
 /* enlaces de contacto */
 const waLink = (txt="") => `https://wa.me/${CONFIG.whatsapp}${txt ? "?text="+encodeURIComponent(txt) : ""}`;
-const hello = "¡Hola Carlos! Vi tu página y me gustaría hablar de un proyecto ✨";
-document.getElementById("wa-float").href = waLink(hello);
-document.getElementById("c-wa").href = waLink(hello);
+const enIngles = () => document.documentElement.lang === "en";
+function enlacesWa(){
+  const hello = enIngles() ? "Hi Carlos! I saw your website and I'd like to talk about a project ✨"
+                           : "¡Hola Carlos! Vi tu página y me gustaría hablar de un proyecto ✨";
+  document.getElementById("wa-float").href = waLink(hello);
+  document.getElementById("c-wa").href = waLink(hello);
+}
+enlacesWa();
 document.getElementById("c-wa-txt").textContent = CONFIG.whatsappVisible;
 document.getElementById("c-mail").href = "mailto:" + CONFIG.email;
 document.getElementById("c-mail-txt").textContent = CONFIG.email;
@@ -2349,8 +2371,23 @@ form.addEventListener("submit", e => {
     bad.focus(); form.reportValidity(); return;
   }
   const d = Object.fromEntries(new FormData(form));
-  const fecha = d.fecha ? new Date(d.fecha + "T12:00").toLocaleDateString("es", {weekday:"long", day:"numeric", month:"long", year:"numeric"}) : "";
-  const msg =
+  const fecha = d.fecha ? new Date(d.fecha + "T12:00").toLocaleDateString(enIngles() ? "en-US" : "es", {weekday:"long", day:"numeric", month:"long", year:"numeric"}) : "";
+  const en = enIngles();
+  if (en){ // el mensaje sale en el idioma de quien escribe
+    d.tipo = form.querySelector("[name=tipo]:checked + span").textContent;
+    if (d.experiencia) d.experiencia = document.getElementById("f-pkg").selectedOptions[0].textContent;
+  }
+  const msg = en ?
+`✨ *New booking request* ✨
+👤 Name: ${d.nombre}
+📞 Phone: ${d.telefono}
+✉ Email: ${d.email}
+🎬 Project: ${d.tipo}
+📅 Date: ${fecha}${d.hora ? " · " + d.hora : ""}
+📍 Place: ${d.lugar || "-"}
+🏢 Company / production: ${d.empresa || "-"}
+⭐ Area: ${d.experiencia || "-"}
+💭 Message: ${d.mensaje || "-"}` :
 `✨ *Nueva solicitud de contratación* ✨
 👤 Nombre: ${d.nombre}
 📞 Teléfono: ${d.telefono}
@@ -2362,7 +2399,7 @@ form.addEventListener("submit", e => {
 ⭐ Área: ${d.experiencia || "-"}
 💭 Mensaje: ${d.mensaje || "-"}`;
   if (via === "email"){
-    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Contratación: " + d.tipo + " - " + d.nombre)}&body=${encodeURIComponent(msg.replace(/\*/g,""))}`;
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent((en ? "Booking: " : "Contratación: ") + d.tipo + " - " + d.nombre)}&body=${encodeURIComponent(msg.replace(/\*/g,""))}`;
   } else {
     window.open(waLink(msg), "_blank", "noopener");
   }
@@ -2507,6 +2544,321 @@ carrusel("clips", ".yt", "https://www.youtube.com/watch?v=");
       m.style.setProperty("--gy", (y * 100).toFixed(0) + "%");
     });
     card.addEventListener("mouseleave", () => ["--rx","--ry","--gx","--gy"].forEach(v => m.style.removeProperty(v)));
+  });
+})();
+
+// ===== Idioma: español / inglés =====
+// Para traducir un texto nuevo, agrega aquí  "texto en español": "texto en inglés".
+// Lo que no está en la lista se queda en español (los poemas, a propósito).
+const INGLES = {
+ "Carlos González · Actor, Productor, Cantante, Compositor y Poeta": "Carlos González · Actor, Producer, Singer, Songwriter and Poet",
+ "Carlos González: actor de comerciales, novelas, series, videoclips y cortometrajes; productor, cantante, compositor y poeta.": "Carlos González: actor in commercials, telenovelas, series, music videos and short films; producer, singer, songwriter and poet.",
+ "Inicio": "Home",
+ "Sobre mí": "About",
+ "Actuación": "Acting",
+ "Música": "Music",
+ "Poemas": "Poems",
+ "Reconocimientos": "Awards",
+ "Contacto": "Contact",
+ "Contratar": "Hire me",
+ "Cambiar a modo claro": "Switch to light mode",
+ "Cambiar a modo oscuro": "Switch to dark mode",
+ "Modo claro / oscuro": "Light / dark mode",
+ "Abrir menú": "Open menu",
+ "Actor · Productor · Cantante · Compositor · Poeta": "Actor · Producer · Singer · Songwriter · Poet",
+ "🎬 Ver mi trabajo actoral": "🎬 See my acting work",
+ "✦ Contratar": "✦ Hire me",
+ "Carlos González sentado sobre letras doradas de su nombre en un escenario, con máscaras de teatro y un poema": "Carlos González sitting on golden letters of his name on a stage, with theater masks and a poem",
+ "La vida se llena de magia cuando entregas el alma a cada escena,": "Life fills with magic when you give your soul to every scene,",
+ "cuando la poesía nace del corazón y el arte se convierte en verdad.": "when poetry is born from the heart and art becomes truth.",
+ "Quien da lo mejor de sí sobre el escenario no solo brilla…": "Those who give their best on stage do more than shine…",
+ "también deja huellas eternas en el alma de quienes lo escuchan.": "they leave eternal footprints in the souls of those who listen.",
+ "Bienvenidos a mi mundo": "Welcome to my world",
+ "Nací para el escenario,": "Born for the stage,",
+ "vivo para contar historias": "living to tell stories",
+ "Hay personas que actúan y hay personas que": "Some people act, and some people",
+ "se convierten en el personaje": "become the character",
+ ". Desde que tengo memoria, la cámara y el escenario han sido mi hogar, y emocionar al público, mi mayor recompensa.": ". For as long as I can remember, the camera and the stage have been my home, and moving an audience, my greatest reward.",
+ "Mi gran pasión es la": "My great passion is",
+ "actuación": "acting",
+ ": he dado vida a personajes en comerciales de televisión, novelas, series, videoclips y cortometrajes, buscando siempre la verdad en cada escena.": ": I have brought characters to life in TV commercials, telenovelas, series, music videos and short films, always searching for the truth in every scene.",
+ "Escenas · Personajes": "Scenes · Characters",
+ "Portafolio": "Portfolio",
+ "Escena de cocina": "Kitchen scene",
+ "El Chef": "The Chef",
+ "Drama de oficina": "Office drama",
+ "El Ejecutivo": "The Executive",
+ "En el aula": "In the classroom",
+ "El Profesor": "The Professor",
+ "Suspenso": "Thriller",
+ "El Antagonista": "The Antagonist",
+ "Drama médico": "Medical drama",
+ "El Doctor": "The Doctor",
+ "Carlos como chef en un set de cocina, frente a la cámara": "Carlos as a chef on a kitchen set, facing the camera",
+ "Carlos de traje y corbata con una pluma en una oficina": "Carlos in a suit and tie holding a pen in an office",
+ "Carlos como profesor de literatura con libros en un salón de clases": "Carlos as a literature professor with books in a classroom",
+ "Carlos de traje oscuro con mirada intensa en un salón elegante": "Carlos in a dark suit with an intense look in an elegant room",
+ "Carlos como médico con bata y estetoscopio en un hospital": "Carlos as a doctor with a white coat and stethoscope in a hospital",
+ "Escena anterior": "Previous scene",
+ "Escena siguiente": "Next scene",
+ "Citas de cine": "Film quotes",
+ "“El mundo entero es un escenario.”": "“All the world’s a stage.”",
+ "¡Luces, cámara… acción!": "Lights, camera… action!",
+ "En el set": "On set",
+ "“Ama el arte en ti, no a ti en el arte.”": "“Love the art in yourself, not yourself in the art.”",
+ "Konstantín Stanislavski": "Konstantin Stanislavski",
+ "“Un día sin reír es un día perdido.”": "“A day without laughter is a day wasted.”",
+ "Toma uno… ¡Se queda!": "Take one… That’s a keeper!",
+ "“El cine es la vida sin las partes aburridas.”": "“Drama is life with the dull bits cut out.”",
+ "¡Acción!": "Action!",
+ "Escena 1 · Toma 1": "Scene 1 · Take 1",
+ "¡Corten!": "Cut!",
+ "Silencio en el set": "Quiet on set",
+ "Rodando": "Rolling",
+ "¡Se queda!": "That’s a keeper!",
+ "Vida artística actoral": "Life as an actor",
+ "Mi gran pasión:": "My great passion:",
+ "la actuación": "acting",
+ "Frente a la cámara encuentro mi lugar. Cada proyecto es una oportunidad de contar una historia con verdad.": "In front of the camera I find my place. Every project is a chance to tell a story truthfully.",
+ "Destacado": "Featured",
+ "Comerciales de televisión": "TV commercials",
+ "Rostro y voz para marcas que quieren conectar con el público: naturalidad, carisma y presencia en pantalla.": "A face and voice for brands that want to connect with their audience: natural, charismatic and at home on screen.",
+ "Comerciales de TV y digitales": "TV and digital commercials",
+ "Imagen y vocero de marca": "Brand ambassador and spokesperson",
+ "Contenido para redes sociales": "Social media content",
+ "Cotizar un comercial": "Get a commercial quote",
+ "Comercial de Clínica Internacional 2024": "Clínica Internacional commercial 2024",
+ "Más comerciales": "More commercials",
+ "Comercial de Multibióticos 2023": "Multibióticos commercial 2023",
+ "Comercial Sano en Casa · Falabella": "Sano en Casa · Falabella commercial",
+ "Comercial PRIMAX 2024": "PRIMAX commercial 2024",
+ "Comercial Vodka de Cajón 2024": "Vodka de Cajón commercial 2024",
+ "Comercial Colchones Paraíso 2024": "Colchones Paraíso commercial 2024",
+ "Comercial INZPIRA 2024": "INZPIRA commercial 2024",
+ "Ver todos en su canal de YouTube ›": "See them all on his YouTube channel ›",
+ "Novelas": "Telenovelas",
+ "Participación en telenovelas, dando vida a personajes con emoción y credibilidad.": "Roles in telenovelas, bringing characters to life with emotion and credibility.",
+ "Ver en YouTube": "Watch on YouTube",
+ "Clips cortos de mis escenas y comerciales, listos para ver en un minuto.": "Short clips of my scenes and commercials, ready to watch in a minute.",
+ "Short · septiembre 2024": "Short · September 2024",
+ "Comercial de Licorerías Unidas": "Licorerías Unidas commercial",
+ "Canción «Señor mi Dios»": "Song “Señor mi Dios”",
+ "Short anterior": "Previous short",
+ "Short siguiente": "Next short",
+ "Videoclips": "Music videos",
+ "Videoclip": "Music video",
+ "Videoclip anterior": "Previous music video",
+ "Videoclip siguiente": "Next music video",
+ "Actuación en videos musicales, aportando historia y presencia a cada canción.": "Acting in music videos, bringing story and presence to every song.",
+ "Cortometrajes": "Short films",
+ "Cortometraje": "Short film",
+ "Participación en cortometrajes y cine independiente, donde cada mirada cuenta.": "Roles in short films and independent cinema, where every look counts.",
+ "Cortometraje «Amistades Sinceras»": "Short film “Amistades Sinceras”",
+ "¿Tienes un casting, una producción o un proyecto audiovisual?": "Do you have a casting call, a production or an audiovisual project?",
+ "🎬 Solicitar servicio": "🎬 Request a service",
+ "Vida artística musical": "Life in music",
+ "La música,": "Music,",
+ "mi otra voz": "my other voice",
+ "Canto lo que siento y compongo lo que vivo. Y para las grandes noches, un show de gala.": "I sing what I feel and write what I live. And for the big nights, a gala show.",
+ "Cantante": "Singer",
+ "Interpretación en vivo con voz, sentimiento y presencia escénica.": "Live performance with voice, feeling and stage presence.",
+ "Presentaciones en vivo": "Live performances",
+ "Grabaciones de estudio": "Studio recordings",
+ "Repertorio propio y versiones": "Original repertoire and covers",
+ "«He vuelto por ti»": "“He vuelto por ti”",
+ "▶ Escúchame": "▶ Listen to me",
+ "Autor": "Author",
+ "Compositor": "Songwriter",
+ "Canciones de mi autoría: letras y melodías que nacen de la vida real.": "Songs of my own: lyrics and melodies born from real life.",
+ "Canciones originales": "Original songs",
+ "Letras y melodías propias": "Original lyrics and melodies",
+ "Colaboraciones con artistas": "Collaborations with artists",
+ "«Señor mi Dios» · canción original": "“Señor mi Dios” · original song",
+ "Hablemos de música": "Let’s talk music",
+ "En vivo": "Live",
+ "Presentación en TV en vivo": "Live TV performance",
+ "Música en directo para programas de televisión, noticieros y transmisiones especiales.": "Live music for television shows, newscasts and special broadcasts.",
+ "Shows en vivo para TV": "Live shows for TV",
+ "Presentaciones con orquesta": "Performances with orchestra",
+ "Eventos y transmisiones especiales": "Special events and broadcasts",
+ "Orquesta Tokún en Noticiero Televen": "Orquesta Tokún on Noticiero Televen",
+ "Contratar presentación": "Book a performance",
+ "Escritor de poemas": "Writer of poems",
+ "Versos que": "Verses",
+ "nacen del alma": "born from the soul",
+ "Cuando la música no alcanza, escribo. La poesía es mi forma más íntima de decir lo que siento.": "When music is not enough, I write. Poetry is my most intimate way of saying what I feel.",
+ "Carlos González en su biblioteca con un libro abierto y una pluma": "Carlos González in his library with an open book and a quill",
+ "Poesía": "Poetry",
+ "escrito por": "written by",
+ "Índice": "Contents",
+ "Próximos poemas": "More poems to come",
+ "Gracias por leer": "Thank you for reading",
+ "con el alma.": "with your soul.",
+ "«Cada poema es una lágrima, un deseo, una ilusión, un sentimiento en forma de texto.»": "“Every poem is a tear, a wish, a hope, a feeling in written form.”",
+ "Página anterior": "Previous page",
+ "Página siguiente": "Next page",
+ "Portada · toca el libro para abrirlo": "Cover · tap the book to open it",
+ "Contraportada": "Back cover",
+ "Toca la página para pasarla": "Tap the page to turn it",
+ "Trayectoria": "Career",
+ "Premios y": "Awards and",
+ "reconocimientos": "recognition",
+ "Cada reconocimiento es un agradecimiento al público y a quienes han confiado en mi trabajo.": "Every award is a thank-you to the audience and to those who have trusted my work.",
+ "Certificado del Concurso de Poesía 2026 de Loudoun County Public Library": "Loudoun County Public Library 2026 Poetry Contest certificate",
+ "Concurso de Poesía 2026": "2026 Poetry Contest",
+ "Loudoun County Public Library · Virginia, EE. UU. Categoría verso libre con el poema «The Immigrant's Burden» (": "Loudoun County Public Library · Virginia, USA. Free verse category with the poem “The Immigrant’s Burden” (",
+ "Placa Cacique de Oro Internacional 2016": "Cacique de Oro Internacional 2016 plaque",
+ "Cantante y Productor Artístico Destacado del Año en su estilo. Caracas, Venezuela.": "Outstanding Singer and Artistic Producer of the Year in his style. Caracas, Venezuela.",
+ "Placa El Guariqueño de Oro 2015": "El Guariqueño de Oro 2015 plaque",
+ "Productor de Eventos del Año, III edición. Valencia, Venezuela.": "Event Producer of the Year, 3rd edition. Valencia, Venezuela.",
+ "Placa Venezuela Latin Awards 2015": "Venezuela Latin Awards 2015 plaque",
+ "Productor Artístico de Gran Proyección en Venezuela. Barinas, Venezuela.": "Artistic Producer of Great Promise in Venezuela. Barinas, Venezuela.",
+ "Placa Laurel de Venezuela, Mención Oro, Productor de Eventos Impacto del Año": "Laurel de Venezuela plaque, Gold Distinction, Impact Event Producer of the Year",
+ "Laurel de Venezuela · Mención Oro": "Laurel de Venezuela · Gold Distinction",
+ "Productor de Eventos Impacto del Año. Maracay, Venezuela.": "Impact Event Producer of the Year. Maracay, Venezuela.",
+ "Placa de agradecimiento del Ministerio para la Cultura por el Gaitazo Filarmónico 2013": "Ministry of Culture appreciation plaque for the 2013 Gaitazo Filarmónico",
+ "Reconocimiento del Ministerio para la Cultura y el CENVES por su participación con la Orquesta Filarmónica Nacional en el Teatro Teresa Carreño, Caracas.": "Recognition from the Ministry of Culture and CENVES for performing with the National Philharmonic Orchestra at the Teresa Carreño Theater, Caracas.",
+ "Certificado del 2.º Seminario de la Universidad Nacional Experimental de la Seguridad": "Certificate from the 2nd Seminar of the Universidad Nacional Experimental de la Seguridad",
+ "2.º Seminario de Enfoque Pedagógico Socio-Crítico": "2nd Seminar on the Socio-Critical Teaching Approach",
+ "Universidad Nacional Experimental de la Seguridad (UNES) · Caracas, 48 horas académicas.": "Universidad Nacional Experimental de la Seguridad (UNES) · Caracas, 48 academic hours.",
+ "En escena": "On stage",
+ "Mira la": "Watch the",
+ "magia en vivo": "magic live",
+ "Actuación, música y escena: así se ve mi trabajo.": "Acting, music and stage: this is what my work looks like.",
+ "Espacio para tu video principal": "Space for your main video",
+ "Agrega el ID de YouTube en data-yt": "Add the YouTube ID in data-yt",
+ "Video principal": "Main video",
+ "Video de Carlos González": "Carlos González video",
+ "🎄 Gaitas Navideñas": "🎄 Christmas gaitas",
+ "📺 Comercial · Clínica Internacional": "📺 Commercial · Clínica Internacional",
+ "🎭 Novela · Al fondo hay sitio": "🎭 Telenovela · Al fondo hay sitio",
+ "🎵 Videoclip": "🎵 Music video",
+ "🎥 Cortometraje": "🎥 Short film",
+ "Testimonios": "Testimonials",
+ "Lo que dicen": "Words from",
+ "quienes lo vivieron": "those who lived it",
+ "“Un actor profesional y natural frente a la cámara. Entendió el personaje desde la primera toma.”": "“A professional actor who is natural in front of the camera. He understood the character from the first take.”",
+ "Ejemplo — Director de comercial": "Sample — Commercial director",
+ "“Puntual, disciplinado y con una presencia que llena la pantalla. Un placer trabajar con él.”": "“Punctual, disciplined and with a presence that fills the screen. A pleasure to work with.”",
+ "Ejemplo — Producción audiovisual": "Sample — Audiovisual production",
+ "“Su show en nuestra gala fue elegante y emocionante. Los invitados quedaron encantados.”": "“His show at our gala was elegant and moving. Our guests were delighted.”",
+ "Ejemplo — Organizador de gala": "Sample — Gala organizer",
+ "Contrataciones": "Bookings",
+ "Trabajemos": "Let’s work",
+ "juntos": "together",
+ "Comerciales, novelas, series, videoclips, cortometrajes, música o una presentación en TV en vivo: déjame tus datos y te contactaré personalmente.": "Commercials, telenovelas, series, music videos, short films, music or a live TV performance: leave me your details and I will contact you personally.",
+ "Disponible para nuevos proyectos": "Available for new projects",
+ "Cuéntame del proyecto": "Tell me about the project",
+ "Completa el formulario en menos de un minuto.": "Fill out the form in less than a minute.",
+ "Conversamos": "We talk",
+ "Te contacto para conocer la propuesta y confirmar disponibilidad.": "I contact you to learn about the proposal and confirm availability.",
+ "Acordamos los detalles": "We agree on the details",
+ "Fechas, personaje, repertorio o guion.": "Dates, character, repertoire or script.",
+ "A dar lo mejor en cámara o en el escenario.": "Time to give my best on camera or on stage.",
+ "ESCENA": "SCENE",
+ "TOMA": "TAKE",
+ "Solicitud de contratación": "Booking request",
+ "Campos con * son obligatorios.": "Fields marked with * are required.",
+ "Nombre completo *": "Full name *",
+ "Tu nombre": "Your name",
+ "Teléfono / WhatsApp *": "Phone / WhatsApp *",
+ "Correo electrónico *": "Email *",
+ "tucorreo@ejemplo.com": "you@example.com",
+ "Tipo de proyecto *": "Type of project *",
+ "Comercial de TV": "TV commercial",
+ "Novela / serie": "Telenovela / series",
+ "Presentación en TV": "TV performance",
+ "Otro": "Other",
+ "Fecha del proyecto o evento *": "Project or event date *",
+ "Hora aproximada": "Approximate time",
+ "Ciudad / lugar": "City / venue",
+ "Ciudad, estudio, locación…": "City, studio, location…",
+ "Empresa / producción": "Company / production",
+ "Nombre de la productora o marca": "Name of the production company or brand",
+ "Área de interés": "Area of interest",
+ "Aún no lo sé": "I don’t know yet",
+ "Personaje, fechas de rodaje, tipo de gala, canción…": "Character, shooting dates, type of gala, song…",
+ "✦ Enviar por WhatsApp": "✦ Send via WhatsApp",
+ "✉ Enviar por correo": "✉ Send by email",
+ "Tus datos solo se usarán para responder a tu solicitud.": "Your details will only be used to reply to your request.",
+ "¡Gracias por tu interés!": "Thank you for your interest!",
+ "Tu solicitud está lista. Te responderé muy pronto para hablar de tu proyecto.": "Your request is ready. I will reply very soon to talk about your project.",
+ "Enviar otra solicitud": "Send another request",
+ "Hablemos de": "Let’s talk about",
+ "tu proyecto": "your project",
+ "Escríbeme por el canal que prefieras. ¡Siempre feliz de saludarte!": "Write to me on whichever channel you prefer. Always happy to hear from you!",
+ "Correo": "Email",
+ "Carlos González · canal 2": "Carlos González · channel 2",
+ "Carlos González. Hecho con arte y pasión ✦": "Carlos González. Made with art and passion ✦",
+ "Escríbeme por WhatsApp": "Message me on WhatsApp"
+};
+(function(){
+  const raiz = document.documentElement, boton = document.getElementById("langToggle");
+  const ATRIBUTOS = ["alt", "aria-label", "title", "placeholder"];
+  const POEMAS = ".pagina:not(.pag-titulo):not(.pag-pronto)";
+  const FUERA = "script,style," + POEMAS + ",.lang-toggle,.libro-nota";
+  const textos = new WeakMap(), atributos = new WeakMap();   // guardan el original en español
+  document.querySelectorAll(POEMAS + ",.libro-titulo,.pag-titulo h4,.indice p:not(.indice-t):not(.pronto) span").forEach(e => e.lang = "es");
+
+  function buscar(t){
+    if (Object.hasOwn(INGLES, t)) return INGLES[t];
+    let m;
+    if ((m = t.match(/^▶ (.+)$/))) { const r = buscar(m[1]); return r && "▶ " + r; }
+    if ((m = t.match(/^(.+) ·$/))) { const r = buscar(m[1]); return r && r + " ·"; }
+    if ((m = t.match(/^Reproducir: (.+)$/))) return "Play: " + (buscar(m[1]) || m[1]);
+    if ((m = t.match(/^Ver certificado: (.+)$/))) return "View certificate: " + (buscar(m[1]) || m[1]);
+    if ((m = t.match(/^Ver escena (\d+)$/))) return "View scene " + m[1];
+    if ((m = t.match(/^Testimonio (\d+)$/))) return "Testimonial " + m[1];
+    return null;
+  }
+  function nodoTexto(n, en){
+    if (!n.parentElement || n.parentElement.closest(FUERA)) return;
+    if (!en){ if (textos.has(n)) { n.data = textos.get(n); textos.delete(n); } return; }
+    const limpio = n.data.trim().replace(/\s+/g, " ");
+    const r = limpio && !textos.has(n) && buscar(limpio);
+    if (r){ textos.set(n, n.data); n.data = n.data.match(/^\s*/)[0] + r + n.data.match(/\s*$/)[0]; }
+  }
+  function nodoElemento(e, en){
+    if (e.closest(FUERA)) return;
+    for (const a of ATRIBUTOS){
+      const v = e.getAttribute(a);
+      if (v === null) continue;
+      const g = atributos.get(e) || {};
+      if (en){ const r = buscar(v); if (r && r !== v){ g[a] = v; atributos.set(e, g); e.setAttribute(a, r); } }
+      else if (g[a] !== undefined){ e.setAttribute(a, g[a]); delete g[a]; }
+    }
+  }
+  function recorrer(base, en){
+    if (base.nodeType === 3) return nodoTexto(base, en);
+    if (base.nodeType !== 1) return;
+    nodoElemento(base, en);
+    const w = document.createTreeWalker(base, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) w.currentNode.nodeType === 3 ? nodoTexto(w.currentNode, en) : nodoElemento(w.currentNode, en);
+  }
+  const tituloEs = document.title, meta = document.querySelector('meta[name="description"]'), metaEs = meta.content;
+  function poner(idioma){
+    const en = idioma === "en";
+    raiz.lang = en ? "en" : "es";
+    recorrer(document.body, en);
+    document.title = en ? buscar(tituloEs) : tituloEs;
+    meta.content = en ? buscar(metaEs) : metaEs;
+    boton.setAttribute("aria-label", en ? "Cambiar a español" : "Switch to English");
+    enlacesWa();
+  }
+  // lo que la página escribe después (carruseles, libro, videos) también se traduce
+  new MutationObserver(cambios => {
+    if (raiz.lang !== "en") return;
+    for (const c of cambios) c.type === "attributes" ? nodoElemento(c.target, true) : c.addedNodes.forEach(n => recorrer(n, true));
+  }).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:ATRIBUTOS});
+
+  let guardado = null;
+  try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+  const pedido = new URLSearchParams(location.search).get("lang");   // permite compartir  ...?lang=en
+  poner((pedido === "en" || pedido === "es" ? pedido : guardado) === "en" ? "en" : "es");
+  boton.addEventListener("click", () => {
+    const nuevo = raiz.lang === "en" ? "es" : "en";
+    poner(nuevo);
+    try { localStorage.setItem("idioma", nuevo); } catch (e) {}
   });
 })();
 </script>
